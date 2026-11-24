@@ -29,7 +29,7 @@
       command = pkgs.writeShellApplication {
         name = "remount-nix-store.sh";
         runtimeInputs = [
-          config.programs.coreutils.package
+          pkgs.coreutils
           pkgs.util-linux
         ];
         text = ''

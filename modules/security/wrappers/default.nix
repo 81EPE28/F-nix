@@ -274,7 +274,7 @@ in
       runlevel = "S12345";
       log = { };
       command = wrappersScript;
-      path = [ config.programs.coreutils.package ];
+      path = [ pkgs.coreutils ];
     };
   };
 }

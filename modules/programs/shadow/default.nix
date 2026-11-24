@@ -14,11 +14,7 @@ let
   encryptMethod = lib.toLower cfg.settings.ENCRYPT_METHOD;
 
   session_rundir =
-    if config.services.sessiond.enable then
-      "session optional ${config.services.sessiond.package}/lib/security/pam_sessiond.so"
-    else if config.services.elogind.enable then
-      "session optional ${pkgs.elogind}/lib/security/pam_elogind.so"
-    else if config.services.seatd.enable then
+    if config.services.seatd.enable then
       "session optional ${pkgs.pam_rundir}/lib/security/pam_rundir.so"
     else
       false;

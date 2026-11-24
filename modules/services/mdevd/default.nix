@@ -199,7 +199,7 @@ in
 
       # TODO: now we're hijacking `env` and no one else can use it...
       path = [
-        config.programs.coreutils.package
+        pkgs.coreutils
         pkgs.execline
         pkgs.util-linux
       ];

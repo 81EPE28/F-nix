@@ -39,7 +39,7 @@ in
 
     # TODO: decide a reasonable default here... user can override if needed
     finit.path = [
-      config.programs.coreutils.package
+      pkgs.coreutils
       pkgs.findutils
       pkgs.gnugrep
       pkgs.gnused

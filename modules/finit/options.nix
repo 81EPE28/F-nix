@@ -796,9 +796,9 @@ in
         package:
         let
           args = lib.intersectAttrs (lib.functionArgs package.override) {
-            plymouthSupport = config.programs.plymouth.enable;
-            plymouth = config.programs.plymouth.package;
-            udevSupport = config.services.keventd.enable;
+            plymouthSupport = false;
+            plymouth = pkgs.hello;
+            udevSupport = false;
           };
         in
         (package.override args).overrideAttrs (o: {

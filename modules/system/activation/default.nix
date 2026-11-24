@@ -143,7 +143,7 @@ in
     ];
 
     system.activation.path = map lib.getBin [
-      config.programs.coreutils.package
+      pkgs.coreutils
       pkgs.gnugrep
       pkgs.findutils
       pkgs.getent
@@ -198,7 +198,7 @@ in
               --subst-var-by distroId finix \
               --subst-var-by finit ${config.finit.package} \
               --subst-var-by logger ${pkgs.util-linuxMinimal} \
-              --subst-var-by coreutils ${config.programs.coreutils.package} \
+              --subst-var-by coreutils ${pkgs.coreutils} \
               --subst-var-by installHook ${config.providers.bootloader.installHook} \
               --subst-var-by inhibitCheck ${config.system.build.checkSwitchInhibitors}
           ''

@@ -40,16 +40,6 @@ in
   config = lib.mkIf cfg.enable {
     boot.kernelModules = [ "uinput" ];
 
-    services.udev.packages = lib.singleton (
-      pkgs.writeTextFile {
-        name = "uinput-udev-rules";
-        text = ''
-          SUBSYSTEM=="misc", KERNEL=="uinput", MODE="0660", GROUP="${cfg.group}", OPTIONS+="static_node=uinput"
-        '';
-        destination = "/etc/udev/rules.d/70-uinput.rules";
-      }
-    );
-
     services.mdevd.hotplugRules = lib.mkBefore ''
       -SUBSYSTEM=misc;uinput root:${cfg.group} 0660
     '';
