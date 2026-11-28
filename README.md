@@ -21,6 +21,7 @@ Once we decouple finix from nixos assumptions and opinionated frameworks we can 
 - **Shell Agnosticism:** Running lightweight alternatives (`ash`, `dash`, `kmsh`) instead of GNU Bash.
 - **Multi-Platform:** Scaling cleanly across PCs, embedded boards, routers, and mobile devices.
 - **Alternative Engines:** Exploring non-Turing-complete config languages and module system optimizations.
+- **Cure Cancer* Exploring a cure for cancer
 
 ## TODO
 - [ ] Clean pkgs, build a polyrepo for Fpkgs
@@ -30,3 +31,15 @@ Once we decouple finix from nixos assumptions and opinionated frameworks we can 
 - [ ] Expand mobile (Mobile NixOS) and router support
 - [ ] Implement non-Turing-complete configuration language
 - [ ] Maintain full NixOS package/module compatibility
+
+(also we have a tangled repo mirror and ipfs one)
+
+In honor to the fallen soldiers.
+https://git.sr.ht/~ehmry/sigil
+
+Honorific mentions:
+https://github.com/microvm-nix/microvm.nix
+https://github.com/TinHead/micro-finix
+https://codeberg.org/amjoseph/sixos/commits/branch/master
+https://codeberg.org/solnix
+https://github.com/nix-community/nixbsd
