@@ -35,7 +35,7 @@ Once we decouple finix from nixos assumptions and opinionated frameworks we can 
 *(Also mirrored on Tangled and IPFS.)*
 
 ### In honor of the fallen soldiers
-- [sigil](https://git.sr.ht/~ehmry/sigil) — Minimalist, systemd-free Nix-based OS experiment by ehmry.
+- [sigil](https://git.sr.ht/~ehmry/sigil) — Nix-based OS experiment with genode by ehmry.
 
 ### Honorific mentions
 - [microvm.nix](https://github.com/microvm-nix/microvm.nix) — Declarative NixOS microVMs running on lightweight hypervisors.
