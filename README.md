@@ -32,14 +32,15 @@ Once we decouple finix from nixos assumptions and opinionated frameworks we can 
 - [ ] Implement non-Turing-complete configuration language
 - [ ] Maintain full NixOS package/module compatibility
 
-(also we have a tangled repo mirror and ipfs one)
+*(Also mirrored on Tangled and IPFS.)*
 
-In honor to the fallen soldiers.
-https://git.sr.ht/~ehmry/sigil
+### In honor of the fallen soldiers
+- [sigil](https://git.sr.ht/~ehmry/sigil) — Minimalist, systemd-free Nix-based OS experiment by ehmry.
 
-Honorific mentions:
-https://github.com/microvm-nix/microvm.nix
-https://github.com/TinHead/micro-finix
-https://codeberg.org/amjoseph/sixos/commits/branch/master
-https://codeberg.org/solnix
-https://github.com/nix-community/nixbsd
+### Honorific mentions
+- [microvm.nix](https://github.com/microvm-nix/microvm.nix) — Declarative NixOS microVMs running on lightweight hypervisors.
+- [micro-finix](https://github.com/TinHead/micro-finix) — Ultra-minimal, stripped-down finix system configuration by TinHead.
+- [sixos](https://codeberg.org/amjoseph/sixos/commits/branch/master) — Nix-based OS replacing systemd with s6 supervision by amjoseph.
+- [solnix](https://codeberg.org/solnix) — Alternative, opinionated minimalist Nix-based operating system effort.
+- [nixbsd](https://github.com/nix-community/nixbsd) — NixOS module system ported to run natively on FreeBSD.
+- [slam](https://worker.informatics.coop/slam/) — Lineage timeline and ecosystem overview of non-systemd Nix systems (Spectrum, Liminix, finix, and peers).
