@@ -1,4 +1,4 @@
-# F-nixos
+# F-nix
 
 <p align="center">
   <a href="https://nixos.org"><img src="https://img.shields.io/badge/Built_with-Nix-5277C3?logo=nixos&logoColor=white" alt="Built with Nix"></a>
@@ -40,7 +40,7 @@ Once we decouple finix from nixos assumptions and opinionated frameworks we can 
 ### Honorific mentions
 - [microvm.nix](https://github.com/microvm-nix/microvm.nix) — Declarative NixOS microVMs running on lightweight hypervisors.
 - [micro-finix](https://github.com/TinHead/micro-finix) — Ultra-minimal, stripped-down finix system configuration by TinHead.
-- [sixos](https://codeberg.org/amjoseph/sixos/commits/branch/master) — Nix-based OS replacing systemd with s6 supervision by amjoseph.
+- [sixos](https://codeberg.org/amjoseph/sixos/commits/branch/master) — Nix-based OS with infuse by amjoseph.
 - [solnix](https://codeberg.org/solnix) — Alternative, opinionated minimalist Nix-based operating system effort.
 - [nixbsd](https://github.com/nix-community/nixbsd) — NixOS module system ported to run natively on FreeBSD.
 - [slam](https://worker.informatics.coop/slam/) — Lineage timeline and ecosystem overview of non-systemd Nix systems (Spectrum, Liminix, finix, and peers).
