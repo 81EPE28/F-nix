@@ -42,7 +42,7 @@
           # like squashfs.
           chown -f 0:30000 /nix/store
           chmod -f 1775 /nix/store
-          if ! [[ "$(findmnt --noheadings --output OPTIONS /nix/store)" =~ ro(,|$) ]]; then
+          if ! [ "$(findmnt --noheadings --output OPTIONS /nix/store)" =~ ro(,|$) ]; then
             mount --bind /nix/store /nix/store
             mount -o remount,ro,bind /nix/store
           fi

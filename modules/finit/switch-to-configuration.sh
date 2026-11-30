@@ -12,7 +12,7 @@ coreutils="@coreutils@"
 
 action="${1-}"
 
-# if [[ -n "$localeArchive" ]]; then
+# if [ -n "$localeArchive" ]; then
 #   export LOCALE_ARCHIVE="$localeArchive"
 # fi
 
@@ -32,7 +32,7 @@ EOF
 esac
 
 # Verify this is a NixOS system
-if [[ ! -f /etc/NIXOS && ! "$(grep -E "^ID=\"?$distroId\"?" /etc/os-release 2>/dev/null || true)" ]]; then
+if [ ! -f /etc/NIXOS && ! "$(grep -E "^ID=\"?$distroId\"?" /etc/os-release 2>/dev/null || true)" ]; then
   echo "This is not a NixOS installation!" >&2
   exit 1
 fi
@@ -48,25 +48,25 @@ fi
 
 "$logger/bin/logger" -t finix "starting switch-to-configuration ($action)"
 
-if [[ "$action" != boot && "${NIXOS_NO_CHECK-}" != 1 ]]; then
+if [ "$action" != boot && "${NIXOS_NO_CHECK-}" != 1 ]; then
   if ! "$inhibitCheck" "$out"; then
     exit 1
   fi
 fi
 
 # install bootloader
-if [[ "$action" == switch || "$action" == boot ]]; then
+if [ "$action" == switch || "$action" == boot ]; then
   if ! "$installHook" "$out"; then
     exit 1
   fi
 fi
 
 # sync filesystem
-if [[ "${NIXOS_NO_SYNC-}" != 1 ]]; then
+if [ "${NIXOS_NO_SYNC-}" != 1 ]; then
   "$coreutils/bin/sync" -f /nix/store || true
 fi
 
-if [[ "$action" == boot ]]; then
+if [ "$action" == boot ]; then
   exit 0
 fi
 

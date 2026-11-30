@@ -39,8 +39,26 @@
 
       formatter = forAllSystems (pkgs: pkgs.nixfmt-tree);
 
-      devShells = forAllSystems (pkgs: {
-        default = import ./shell.nix { inherit pkgs; };
-      });
+      packages = forAllSystems (
+        pkgs:
+        let
+          minimal = import ./pkgs/minimal-bootstrap.nix { inherit pkgs; };
+        in
+        {
+          minimal-probe = minimal.staticProbe;
+          musl-tcc-probe = minimal.muslTccProbe;
+        }
+      );
+
+      devShells = forAllSystems (
+        pkgs:
+        let
+          minimal = import ./pkgs/minimal-bootstrap.nix { inherit pkgs; };
+        in
+        {
+          default = import ./shell.nix { inherit pkgs; };
+          minimal = minimal.minimalShell;
+        }
+      );
     };
 }
