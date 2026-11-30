@@ -27,3 +27,60 @@ Usage: $0 [switch|boot|test]
 switch:       make the configuration the boot default and activate now
 boot:         make the configuration the boot default
 test:         activate the configuration, but don't make it the boot default
+EOF
+    exit 1
+    ;;
+esac
+
+# Verify this is a NixOS / Finix installation
+if [ ! -f /etc/NIXOS ] && [ -z "$(grep -E "^ID=\"?$distroId\"?" /etc/os-release 2>/dev/null || true)" ]; then
+  echo "This is not a NixOS installation!" >&2
+  exit 1
+fi
+
+"$logger/bin/logger" -t finix "starting switch-to-configuration ($action)"
+
+if [ "$action" != "boot" ] && [ "${NIXOS_NO_CHECK-}" != "1" ]; then
+  if ! "$inhibitCheck" "$out"; then
+    exit 1
+  fi
+fi
+
+# install bootloader
+if [ "$action" = "switch" ] || [ "$action" = "boot" ]; then
+  if ! "$installHook" "$out"; then
+    exit 1
+  fi
+fi
+
+# sync filesystem
+if [ "${NIXOS_NO_SYNC-}" != "1" ]; then
+  "$coreutils/bin/sync" -f /nix/store || true
+fi
+
+if [ "$action" = "boot" ]; then
+  exit 0
+fi
+
+"$logger/bin/logger" -t finix "switching to system configuration $out"
+echo "activating the configuration..." >&2
+
+res=0
+if ! "$out/activate"; then
+  res=2
+fi
+
+# Ask finit (or equivalent) to reload its units
+if ! "$finit/bin/initctl" reload; then
+  if [ "$res" -eq 0 ]; then
+    res=3
+  fi
+fi
+
+if [ "$res" -eq 0 ]; then
+  "$logger/bin/logger" -t finix "finished switching to system configuration $out"
+else
+  "$logger/bin/logger" -t finix -p user.err "switching to system configuration $out failed (status $res)"
+fi
+
+exit "$res"

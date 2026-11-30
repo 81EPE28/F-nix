@@ -15,3 +15,13 @@
 - Static ELF check: `readelf -d <binary>` (confirm no dynamic section).
 - Closure check: `nix-store -qR <drvPath>` and `nix why-depends --derivation <drvPath> <target>`.
 - Log only verified commits, hashes, and results in `remember-not-guess.md`.
+
+## 4. Reality-Check Log (2026-11-30)
+- `setup-etc.sh` & `switch-to-configuration.sh`: Verified both pass `dash -n` cleanly (`posix-scripts-ok`) after fixing the nested heredoc truncation in `switch-to-configuration.sh`.
+- `security/wrappers/default.nix`: Identified `pkgs.srcOnly pkgs.glibc` (`sysdeps/generic/unsecvars.h`) as a remaining `glibc` source pull in wrapper builds.
+- `F-pkgs`: Verified clean git status and `.drvPath` evaluation for `dash` and `sbase`.
+
+## 4. Reality-Check Log (2026-11-30)
+- `setup-etc.sh` & `switch-to-configuration.sh`: Verified both pass `dash -n` cleanly (`posix-scripts-ok`) after fixing the nested heredoc truncation in `switch-to-configuration.sh`.
+- `security/wrappers/default.nix`: Identified `pkgs.srcOnly pkgs.glibc` (`sysdeps/generic/unsecvars.h`) as a remaining `glibc` source pull in wrapper builds.
+- `F-pkgs`: Verified clean git status and `.drvPath` evaluation for `dash` and `sbase`.
