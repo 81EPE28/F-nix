@@ -25,3 +25,5 @@
 - `setup-etc.sh` & `switch-to-configuration.sh`: Verified both pass `dash -n` cleanly (`posix-scripts-ok`) after fixing the nested heredoc truncation in `switch-to-configuration.sh`.
 - `security/wrappers/default.nix`: Identified `pkgs.srcOnly pkgs.glibc` (`sysdeps/generic/unsecvars.h`) as a remaining `glibc` source pull in wrapper builds.
 - `F-pkgs`: Verified clean git status and `.drvPath` evaluation for `dash` and `sbase`.
+- `security/wrappers`: Inlined `UNSECURE_ENVVARS` in `wrapper.c` and removed `pkgs.srcOnly pkgs.glibc` + `unsecvars` from `default.nix` and `wrapper.nix`.
+- `programs/sbase`: Removed duplicate `package.nix` in `F-nix` and defaulted `programs.sbase.package` to `pkgs.sbase`.

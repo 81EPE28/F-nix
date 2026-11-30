@@ -1,6 +1,5 @@
 {
   stdenv,
-  unsecvars,
   linuxHeaders,
   sourceProg,
   debug ? false,
@@ -30,6 +29,6 @@ stdenv.mkDerivation {
   dontStrip = debug;
   installPhase = ''
     mkdir -p $out/bin
-    $CC $CFLAGS ${./wrapper.c} -I${unsecvars} -o $out/bin/security-wrapper
+    $CC $CFLAGS ${./wrapper.c} -o $out/bin/security-wrapper
   '';
 }

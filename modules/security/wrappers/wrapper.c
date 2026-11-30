@@ -17,8 +17,6 @@
 #include <syscall.h>
 #include <byteswap.h>
 
-// imported from glibc
-#include "unsecvars.h"
 
 #ifndef SOURCE_PROG
 #error SOURCE_PROG should be defined via preprocessor commandline
@@ -159,6 +157,33 @@ static int make_caps_ambient(const char *self_path) {
 // Except for MALLOC_CHECK_ (which is marked SXID_ERASE), these are all
 // marked SXID_IGNORE (ignored in secure mode), so even the glibc version
 // of this wrapper would leave them intact.
+#ifndef UNSECURE_ENVVARS
+#define UNSECURE_ENVVARS \
+    "GCONV_PATH\0" \
+    "GETCONF_DIR\0" \
+    "HOSTALIASES\0" \
+    "LD_AUDIT\0" \
+    "LD_DEBUG\0" \
+    "LD_DEBUG_OUTPUT\0" \
+    "LD_DYNAMIC_WEAK\0" \
+    "LD_HWCAP_MASK\0" \
+    "LD_LIBRARY_PATH\0" \
+    "LD_ORIGIN_PATH\0" \
+    "LD_POINTER_GUARD\0" \
+    "LD_PRELOAD\0" \
+    "LD_PROFILE\0" \
+    "LD_SHOW_AUXV\0" \
+    "LD_USE_LOAD_BIAS\0" \
+    "LOCALDOMAIN\0" \
+    "LOCPATH\0" \
+    "MALLOC_TRACE\0" \
+    "NIS_PATH\0" \
+    "NLSPATH\0" \
+    "RESOLV_HOST_CONF\0" \
+    "RES_OPTIONS\0" \
+    "TMPDIR\0"
+#endif
+
 #define UNSECURE_ENVVARS_TUNABLES \
     "MALLOC_CHECK_\0" \
     "MALLOC_TOP_PAD_\0" \
