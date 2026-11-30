@@ -1,10 +1,21 @@
-# provides compatibility options so a finix system can be built with `nixos-rebuild`
+# Provides compatibility options and shims so a Finix system can be built with nixos-rebuild.
 {
   config,
   pkgs,
   lib,
   ...
 }:
+let
+  tmpfilesShim = pkgs.writeTextFile {
+    name = "systemd-tmpfiles";
+    executable = true;
+    destination = "/bin/systemd-tmpfiles";
+    text = ''
+      #!${lib.getExe config.programs.sh.package}
+      exec "${config.finit.package}/libexec/finit/tmpfiles" "$@"
+    '';
+  };
+in
 {
   options.system.build = lib.mkOption {
     internal = true;
@@ -31,13 +42,8 @@
 
   config = {
     environment.systemPackages = [
-      # nixos-enter and nixos-install depend on a systemd-tmpfiles implementation
-      # see https://github.com/NixOS/nixpkgs/blob/80bdc1e5ce51f56b19791b52b2901187931f5353/pkgs/by-name/ni/nixos-enter/nixos-enter.sh#L108 for details
-      (lib.lowPrio (
-        pkgs.writeShellScriptBin "systemd-tmpfiles" ''
-          exec "${config.finit.package}/libexec/finit/tmpfiles" "$@"
-        ''
-      ))
+      # nixos-enter and nixos-install check for systemd-tmpfiles
+      (lib.lowPrio tmpfilesShim)
     ];
   };
 }

@@ -27,3 +27,5 @@
 - `F-pkgs`: Verified clean git status and `.drvPath` evaluation for `dash` and `sbase`.
 - `security/wrappers`: Inlined `UNSECURE_ENVVARS` in `wrapper.c` and removed `pkgs.srcOnly pkgs.glibc` + `unsecvars` from `default.nix` and `wrapper.nix`.
 - `programs/sbase`: Removed duplicate `package.nix` in `F-nix` and defaulted `programs.sbase.package` to `pkgs.sbase`.
+- `system/nixos-compat.nix`: Replaced `writeShellScriptBin` (`sh`) on `systemd-tmpfiles` shim with `writeTextFile` + `lib.getExe config.programs.sh.package`.
+- `environment/etc/default.nix` & `modules/default.nix`: Confirmed `etc` activation uses `config.programs.sh.package` and default module list stays minimal; removed leftover systemd comment in `etc/default.nix`.
