@@ -1,12 +1,13 @@
 {
   pkgs ? import (import ../lon.nix).nixpkgs { system = "x86_64-linux"; },
+  fPkgs ? { },
 }:
 let
   muslPkgs = pkgs.pkgsMusl;
-  tinyccCompiler = pkgs.minimal-bootstrap.tinycc-musl.compiler;
-  tinyccLibs = pkgs.minimal-bootstrap.tinycc-musl.libs;
-  sbasePkg = pkgs.callPackage ../modules/programs/sbase/package.nix { };
-  bootMusl = pkgs.minimal-bootstrap.musl;
+  tinyccCompiler = fPkgs.tccCompiler or pkgs.minimal-bootstrap.tinycc-musl.compiler;
+  tinyccLibs = fPkgs.tccLibs or pkgs.minimal-bootstrap.tinycc-musl.libs;
+  sbasePkg = fPkgs.sbase or (pkgs.callPackage ../modules/programs/sbase/package.nix { });
+  bootMusl = fPkgs.bootMusl or pkgs.minimal-bootstrap.musl;
 in
 {
   inherit
