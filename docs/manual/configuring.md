@@ -358,7 +358,6 @@ Users may also choose to provide a custom locale codes package with the `i18n.gl
 Finix ships configuration modules for three login shells:
 
 - `ash`
-- `bash`
 - `fish`
 
 These all live under the `programs.*` module set. Additionally, you may specify a POSIX-compliant shell package to use for `/bin/sh` with `programs.sh.package`. 
@@ -370,7 +369,6 @@ Any one of these shells listed above may be imported and enabled with the follow
 {
   imports = [
     modules.ash
-    modules.bash
     modules.fish
   ];
   
@@ -381,7 +379,7 @@ Any one of these shells listed above may be imported and enabled with the follow
 > [!NOTE]
 > Non POSIX-compliant shells (notably `fish`), or shells with no backwards compatibility with POSIX syntax, will not be able to source environment variables declared in `environment.variables`. See [Setting environment variables](#setting-environment-variables) for more details.
 
-If a user does not have any shell package specified under `user.defaultUserShell`, `pkgs.bashInteractive` will be used as the default login shell for any users created with `isNormalUser = true`.
+If a user does not have any shell package specified under `user.defaultUserShell`, `config.programs.sh.package` will be used as the default login shell for any users created with `isNormalUser = true`.
 
 ### Basic network configuration
 
@@ -617,7 +615,7 @@ TODO
 
 #### Using `environment.variables`
 
-Variables defined here are set via **POSIX syntax** shell scripts created by the [shells module](https://github.com/finix-community/finix/blob/main/modules/environment/shells/default.nix), which are sourced by login shells like `bash` and `ash`.
+Variables defined here are set via **POSIX syntax** shell scripts created by the [shells module](https://github.com/finix-community/finix/blob/main/modules/environment/shells/default.nix), which are sourced by POSIX login shells like `sh` and `ash`.
 
 >[!NOTE]
 > Some shells **do not source these scripts**, which means variables configured through this method will not be set in:

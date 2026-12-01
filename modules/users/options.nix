@@ -158,10 +158,10 @@ in
                 type = with lib.types; nullOr (either shellPackage (passwdEntry path));
                 default = pkgs.shadow;
                 defaultText = lib.literalExpression "pkgs.shadow";
-                example = lib.literalExpression "pkgs.shInteractive";
+                example = lib.literalExpression "config.programs.sh.package";
                 description = ''
                   The path to the user's shell. Can use shell derivations,
-                  like `pkgs.shInteractive`. Don't
+                  like `config.programs.sh.package`. Don't
                   forget to enable your shell in
                   `programs` if necessary,
                   like `programs.zsh.enable = true;`.

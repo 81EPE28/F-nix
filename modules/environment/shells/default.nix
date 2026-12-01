@@ -34,7 +34,7 @@ in
       _: value: if value == null then null else lib.concatMapStringsSep ":" toStr value
     );
     description = ''
-      Environment variables to set for POSIX-compliant login shells (sh, zsh,
+      Environment variables to set for POSIX-compliant login shells (POSIX sh, ash,
       POSIX sh, ...) via {file}`/etc/profile.d/`. Shells with non-POSIX syntax,
       such as `fish`, do not source these scripts and will not pick up these
       variables.

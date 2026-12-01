@@ -15,7 +15,7 @@ let
   serialDevice = config.virtualisation.qemu.serialDevice;
 
   # backdoor script based on NixOS test-instrumentation.nix
-  # runs a non-interactive bash that reads commands from /dev/hvc0
+  # runs a non-interactive shell that reads commands from /dev/hvc0
   backdoorScript = pkgs.writeShellScript "backdoor" ''
     export USER=root
     export HOME=/root
@@ -55,10 +55,10 @@ let
     # NixOS test driver expects this exact message (capital S)
     echo "Spawning backdoor root shell..."
 
-    # run a non-interactive bash that reads commands from /dev/hvc0
-    # passing the device as argument makes bash run non-interactively
+    # run a non-interactive shell that reads commands from /dev/hvc0
+    # passing the device as argument makes shell run non-interactively
     # (avoids terminal control issues)
-    PS1="" exec ${pkgs.bashNonInteractive}/bin/bash --norc /dev/hvc0
+    PS1="" exec ${lib.getExe config.programs.sh.package} /dev/hvc0
   '';
 
 in
@@ -75,8 +75,7 @@ in
       pkgs.iproute2
       pkgs.iputils
 
-      # the test driver runs every command as `bash -c ... | base64`
-      pkgs.bashNonInteractive
+      # the test driver runs every command as `sh -c ... | base64`
       pkgs.coreutils
     ];
 
@@ -86,7 +85,7 @@ in
       command = backdoorScript;
       runlevel = "234";
 
-      # the backdoor runs bash which executes commands from hvc0 until EOF, then exits
+      # the backdoor runs sh which executes commands from hvc0 until EOF, then exits
       restart-max = 0;
     };
   };
