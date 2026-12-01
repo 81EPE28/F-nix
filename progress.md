@@ -14,6 +14,11 @@ Live reality-check log tracking verified derivation counts, built artifacts, and
 | `pkgs.minimal-bootstrap.musl-tcc` | 244 | — | Verified (`musl` libc built by `tcc`, zero `gcc`/`xgcc`/`glibc`) |
 | `pkgs.minimal-bootstrap.musl` | 283 | — | Verified (`musl` headers+libs, no `xgcc-16.2.0`) |
 | `.#packages.x86_64-linux.musl-tcc-probe` (`stdenvNoCC` + `tinycc-musl` + `minimal-bootstrap.musl`) | 726 | 1 (static ELF) | Built & verified (`finix-musl-tcc-ok`, no dynamic section) |
+| `samurai` (`samu`) via `F-pkgs` (`mkTccPkg`) | 1,283 total `.drv`s (`stdenvNoCC` + `musl` + `tinycc-musl`) | 0 dynamic (`readelf -d`) | Verified (`150.8 KiB`, static ELF) |
+| `cproc` (`cproc`, `cproc-qbe`) via `F-pkgs` (`mkTccPkg`) | Static `tcc` + `musl` (`mkTccPkg`) | 0 dynamic (`readelf -d`) | Verified (`274.7 KiB`, static ELF) |
+| `qbe` (`qbe`) via `F-pkgs` (`mkTccPkg`) | Static `tcc` + `musl` (`mkTccPkg`) | 0 dynamic (`readelf -d`) | Verified (`417.6 KiB`, static ELF) |
+| `ubase` (`mount`, etc.) via `F-pkgs` (`mkTccPkg`) | Static `tcc` + `musl` (`mkTccPkg`) | 0 dynamic (`readelf -d`) | Verified (`2.7 MiB`, static ELF) |
+| `sbase` (`ls`, etc.) via `F-pkgs` (`mkTccPkg`) | 1,283 total `.drv`s (`stdenvNoCC` + `musl` + `tinycc-musl`) | 0 dynamic (`readelf -d`) | Verified (`5.2 MiB`, static ELF) |
 
 ## Completed Milestones
 
@@ -21,7 +26,10 @@ Live reality-check log tracking verified derivation counts, built artifacts, and
 - [x] Created `pkgs/minimal-bootstrap.nix` and wired `minimal-probe`, `musl-tcc-probe`, and `devShells.minimal` in `flake.nix`.
 - [x] Built and ran `musl-tcc-probe` (`finix-musl-tcc-ok`, `726` `.drv`s, confirmed no dynamic section via `readelf -d`).
 - [x] Pinned `lon.nix` + `lon.lock` in `~/Documents/F-pkgs` so `nix flake show /home/EPE/Documents/F-pkgs` evaluates purely.
-- [x] Replaced `[[ ... ]]` bashisms in `modules/boot/default.nix` and `modules/finit/switch-to-configuration.sh`.
+- [x] Replaced `[[ ... ]]` shisms in `modules/boot/default.nix` and `modules/finit/switch-to-configuration.sh`.
+- [x] Dropped autotools-based `dash` from `F-pkgs/default.nix` (`d5e90f9`) and verified static builds of `sbase`, `ubase`, `samurai`, `qbe`, and `cproc` with no dynamic ELF section.
+- [x] Gated setuid `mount`/`umount` wrappers in `modules/security/wrappers/default.nix` (`5dad5c0`) on `pkgs ? ubase` without `pkgs.util-linux` fallback.
+- [x] Wired `F-pkgs` (`LON_OVERRIDE_f_pkgs` + `/home/omen/Documents/F-pkgs`), `overlays.finix-pkgs`, and `finix-*` package outputs into `flake.nix` and `pkgs/minimal-bootstrap.nix` (`5736759`).
 
 ## Active & Upcoming Tasks
 
@@ -35,3 +43,4 @@ Live reality-check log tracking verified derivation counts, built artifacts, and
 ## Command Reality-Check Log
 
 - `2026-11-30`: Fixed `tinycc-musl` + `minimal-bootstrap.musl` wiring, built and ran `musl-tcc-probe` (`finix-musl-tcc-ok`, `726` `.drv`s, no dynamic section), and updated `F-pkgs` + `progress.md`.
+- `2026-11-30` (evening): Dropped `dash` in `F-pkgs` (`d5e90f9`), verified static ELFs for `sbase` (5.2 MiB), `ubase` (2.7 MiB), `samurai` (150.8 KiB), `qbe` (417.6 KiB), and `cproc` (274.7 KiB), removed `pkgs.util-linux` fallback in `modules/security/wrappers/default.nix` (`5dad5c0`), and wired `F-pkgs` + `overlays.finix-pkgs` into `flake.nix` (`5736759`).
