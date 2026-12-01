@@ -6,7 +6,7 @@ let
   muslPkgs = pkgs.pkgsMusl;
   tinyccCompiler = fPkgs.tccCompiler or pkgs.minimal-bootstrap.tinycc-musl.compiler;
   tinyccLibs = fPkgs.tccLibs or pkgs.minimal-bootstrap.tinycc-musl.libs;
-  sbasePkg = fPkgs.sbase or (pkgs.callPackage ../modules/programs/sbase/package.nix { });
+  sbasePkg = fPkgs.sbase or (pkgs.sbase or null);
   bootMusl = fPkgs.bootMusl or pkgs.minimal-bootstrap.musl;
 in
 {
@@ -20,7 +20,7 @@ in
 
   minimalTools = [
     muslPkgs.musl
-    sbasePkg
+  ] ++ pkgs.lib.optional (sbasePkg != null) sbasePkg ++ [
     pkgs.oksh
     pkgs.samurai
     tinyccCompiler
@@ -68,7 +68,7 @@ CEOF
   minimalShell = pkgs.mkShellNoCC {
     packages = [
       muslPkgs.musl
-      sbasePkg
+    ] ++ pkgs.lib.optional (sbasePkg != null) sbasePkg ++ [
       pkgs.oksh
       pkgs.samurai
       tinyccCompiler
