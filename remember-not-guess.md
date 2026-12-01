@@ -24,6 +24,7 @@ Single source of truth for what has already been built, pinned, and verified acr
 | `F-pkgs#ubase` | `git://git.suckless.org/ubase` | `e8249b40858651f60f9f7d6a5a68567c32a99c58` | `sha256-/XwDmhIBjISUyS1hBMcfBe5i4ISKj6sJTGb4lYfJqO0=` | Built; `readelf -d ./result/bin/dmesg`: no dynamic section |
 | `F-pkgs#qbe` | `git://c9x.me/qbe.git` | `HEAD` | `sha256-o3yvzGoGZR81kJOMN76Gh8CS4L8mSQx2VzMWqgfVhS4=` | Source pinned & built via `mkTccPkg` |
 | `F-pkgs#cproc` | `https://git.sr.ht/~mcf/cproc` | `d1c53ddf73d7c3f05e3a3e2c7a49506a2e0425a8` | `sha256-u9zlMI0NOLUXCXtEWw/c8gOgqeH6yAq+ZIqIoywPitU=` | Built & verified; `readelf -d ./result/bin/cproc`: no dynamic section |
+| `F-pkgs#dash` | `http://gondor.apana.org.au/~herbert/dash/files/dash-0.5.13.5.tar.gz` (`pkgs/dash.nix`) | `0.5.13.5` | `sha256-QAkBAaKkkfE+kB09SOkEFPJmNGKLm//zX/VANjwien0=` | Built via `mkTccPkg` (`269064` bytes); `readelf -d`: no dynamic section |
 | `F-pkgs#samurai` | `https://github.com/michaelforney/samurai.git` (`pkgs/samurai.nix` @ `eb87e7e2af5184df6679014a597bf922579a9b99`) | `b37524dbb762adfd140e5c306fc4b1aa258971bf` | `sha256-dBRshHereMM1s63zsWZPFATXCDXV5VG5eq4hoQayMLY=` | Built via `mkTccPkg`; `readelf -d ./result-1/bin/samu`: no dynamic section |
 
 ## 3. Verified Probes & Modules (`F-nix`)
