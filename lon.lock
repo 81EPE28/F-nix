@@ -7,9 +7,9 @@
       "owner": "81EPE28",
       "repo": "F-pkgs",
       "branch": "main",
-      "revision": "5fe6b32366ab21061f2c6ece419486f0374ed302",
-      "url": "https://github.com/81EPE28/F-pkgs/archive/5fe6b32366ab21061f2c6ece419486f0374ed302.tar.gz",
-      "hash": "sha256-J0ECzaL6rJbLsebvfu280sIqHmNI/fcLaN3FKCZC6hI="
+      "revision": "1c3fdc7d320c3193aab314236297b1c9e1985885",
+      "url": "https://github.com/81EPE28/F-pkgs/archive/1c3fdc7d320c3193aab314236297b1c9e1985885.tar.gz",
+      "hash": "sha256-QjXNfnG8LQyGTbygHacL9J+FePsDKeC0oUb1bme8J3o="
     },
     "nixpkgs": {
       "type": "GitHub",
