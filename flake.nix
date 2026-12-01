@@ -25,14 +25,14 @@
 
       finixPkgsOverlay = final: prev:
         lib.optionalAttrs hasFPkgs {
-          bootMusl = fPkgs.bootMusl;
-          cproc = fPkgs.cproc;
-          qbe = fPkgs.qbe;
-          samurai = fPkgs.samurai;
-          sbase = fPkgs.sbase;
-          tccCompiler = fPkgs.tccCompiler;
-          tccLibs = fPkgs.tccLibs;
-          ubase = fPkgs.ubase;
+          inherit (fPkgs) bootMusl;
+          inherit (fPkgs) cproc;
+          inherit (fPkgs) qbe;
+          inherit (fPkgs) samurai;
+          inherit (fPkgs) sbase;
+          inherit (fPkgs) tccCompiler;
+          inherit (fPkgs) tccLibs;
+          inherit (fPkgs) ubase;
         };
 
       systems = [
