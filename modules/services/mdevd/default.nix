@@ -199,9 +199,7 @@ in
 
       # TODO: now we're hijacking `env` and no one else can use it...
       path = [
-        pkgs.coreutils
         pkgs.execline
-        pkgs.util-linux
       ];
     };
 
@@ -221,7 +219,6 @@ in
       path = [
         config.services.mdevd.package
         pkgs.execline
-        pkgs.util-linux
       ];
 
       finit.services.mdevd = {
