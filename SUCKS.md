@@ -7,7 +7,7 @@
 | Compilers | `gcc`, `clang` | `tinycc` (`tcc`), `cproc` + `qbe` |
 | Build Systems | `cmake`, `meson`, `autotools`, `waf`, `scons`, `gnumake`, `ninja` | `samurai`, POSIX `make` / `bmake` / `mk` |
 | Core Userland | `GNU coreutils`, `util-linux`, `findutils`, `diffutils`, `grep`, `sed`, `gawk` | `sbase` + `ubase` |
-| Shells | `sh`, `zsh`, `fish` | `dash` / `oksh` / `mrsh` (no `libedit`/`ncurses`) |
+| Shells | non-POSIX shells (`zsh`, `fish`) | `dash` / `oksh` / `mrsh` (no `libedit`/`ncurses`) |
 | Auth / Privilege | `PAM`, `sudo`, `polkit`, `elogind` | Direct `crypt(3)`, `shadow`, `doas` |
 | Device / Hotplug | `udev`, `eudev`, `mdevd` (`skalibs`) | `smdev` + `nldev` |
 | Networking / DHCP | `NetworkManager`, `systemd-networkd`, `dhcpcd`, `dhclient` | `sdhcp` + `ip` / `wpa_supplicant` |

@@ -15,7 +15,7 @@ This document defines the target minimalist, statically linked, suckless and `ca
 | :--- | :--- | :--- | :--- |
 | **C Standard Library** | `glibc` | `musl` (`pkgsMusl`) | Static-friendly libc; avoids locale/NSS bloat |
 | **Compilers & Backend** | `gcc`, `clang`, `llvm` | `tinycc` (`tinycc-musl`), `qbe`, `cproc` | Fast minimal C compilation without C++ compilers |
-| **Shell (`/bin/sh`)** | `sh`, `zsh`, `csh` | `mrsh` | `modules/programs/sh` supports shell selection |
+| **Shell (`/bin/sh`)** | non-POSIX shells (`zsh`, `csh`) | `mrsh` | `modules/programs/sh` supports shell selection |
 | **Core Utilities** | GNU `coreutils`, `findutils`, `diffutils`, `sed`, `grep`, `gawk` | `sbase` | `modules/programs/sbase` already present in repo |
 | **System Utilities** | `util-linux`, `procps` | `ubase`, `util-linux-minimal` | Minimal mount/device/process utilities |
 | **Build Systems** | `cmake`, `meson`, `ninja`, autotools | `samurai`, POSIX `make` / `mk` | Fast C99 build orchestration without Python/C++ |
@@ -35,4 +35,4 @@ This document defines the target minimalist, statically linked, suckless and `ca
 1. **Keep bootstrap probes isolated in `pkgs/`**: Use `pkgs.minimal-bootstrap.tinycc-musl.compiler`, `pkgs.minimal-bootstrap.tinycc-musl.libs`, and `pkgs.pkgsMusl.musl` with `stdenvNoCC` (as in `pkgs/minimal-bootstrap.nix`) to validate minimal static builds.
 2. **Add `qbe` and `cproc` derivations under `pkgs/`**: Package `qbe` and `cproc` cleanly so C11 -> QBE -> native static binaries can be built without `gcc` or `llvm`.
 3. **Expose minimal shells and package sets**: Add opt-in minimal shells/packages in `flake.nix` / `shell.nix` containing `sbase`, `samurai`, and `tinycc-musl` while keeping existing outputs working.
-4. **Audit and decouple modules**: Check `modules/` and `tests/` for accidental `sh`, GNU `coreutils`, or `glibc` assumptions, and use `nix-store -qR` plus `nix why-depends --derivation` to verify unwanted toolchains stay out of minimal closures.
+4. **Audit and decouple modules**: Check `modules/` and `tests/` for accidental non-POSIX shell, GNU `coreutils`, or `glibc` assumptions, and use `nix-store -qR` plus `nix why-depends --derivation` to verify unwanted toolchains stay out of minimal closures.

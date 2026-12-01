@@ -8,7 +8,7 @@ References:
 ## Software That Sucks (and Is Considered Harmful)
 
 - **Editors**: `vi`, `vim`, `neovim`, `emacs`, `nano` — bloated feature sets, modal/plugin complexity, or heavy runtimes (`emacs` Lisp environment) compared to focused editors (`ed`, `neatvi`, `sam`, `acme`).
-- **Shells & Scripting**: `sh`, `zsh`, `csh` — non-POSIX extensions, `[[ ... ]]` shisms, and heavy runtime baggage compared to POSIX `sh` (`mrsh`).
+- **Shells & Scripting**: non-POSIX shells (`zsh`, `csh`) — non-POSIX extensions, non-POSIX shell tests, and heavy runtime baggage compared to POSIX `sh` (`mrsh`).
 - **Toolchain & Core/System Utils**: `gcc`, `glibc`, `llvm`, `rustc`, `python3`, `cmake`, `meson`, `autotools`, GNU `coreutils`, `findutils`, `diffutils`, `sed`, `grep`, `gawk`, `bison` — large closures, `glibc` NSS/locale bloat, and heavy build/runtime chains compared to `musl`, `tinycc` (`tinycc-musl`), `qbe`, `cproc`, `sbase`, `ubase`, `samurai`, and `byacc`.
 - **Init, Device, Network & Desktop Bloat**: `systemd`, `sysvinit`, `udev`, `NetworkManager`, `dhclient`, `dhcpcd`, heavy `D-Bus` stacks, `ncurses` (where plain stdio suffices), and bloated desktop/browser stacks — monolithic coupling instead of `finit`, `sinit`, `mdevd`, `sdhcp`, `openresolv`, `dwm`, `st`, `dmenu`, `quark`, and `darkhttpd`.
 - **Harmful Software & Architecture Patterns (`cat-v`)**: Excessive locales, XML/YAML configuration bloat, security theater, and non-orthogonal monolithic daemons.

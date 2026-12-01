@@ -30,7 +30,7 @@ Single source of truth for what has already been built, pinned, and verified acr
 ## 3. Verified Probes & Modules (`~/Documents/F-nix` & `~/Documents/Fnixos`)
 
 - **`F-nix#musl-tcc-probe`** (`pkgs/minimal-bootstrap.nix`): Built & executed (`finix-musl-tcc-ok`, `726` `.drv`s, `readelf -d`: no dynamic section).
-- **POSIX Shell Cleanup (`F-nix`)**: `[[ ... ]]` shisms already removed from `modules/boot/default.nix` and `modules/finit/switch-to-configuration.sh`.
+- **POSIX Shell Cleanup (`F-nix`)**: non-POSIX shell tests already removed from `modules/boot/default.nix` and `modules/finit/switch-to-configuration.sh`.
 - **Existing Modules in `F-nix` / `Fnixos` (Do Not Recreate From Scratch)**:
   - `modules/programs/sbase/` (wired in `~/Documents/Fnixos/modules/programs/sbase/default.nix` to `fPkgs.sbase`)
   - `modules/programs/sdhcp/default.nix`
