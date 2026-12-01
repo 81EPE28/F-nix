@@ -11,8 +11,6 @@ let
     mkKeyValue = lib.generators.mkKeyValueDefault { } " ";
   };
 
-  encryptMethod = lib.toLower cfg.settings.ENCRYPT_METHOD;
-
 in
 {
   options.programs.shadow = {
