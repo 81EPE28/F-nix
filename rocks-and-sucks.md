@@ -1,9 +1,17 @@
 # Finix — Software That Rocks vs. Software That Sucks (Harmful)
 
+Prioritize decades of known computer science research and proven, useful software over novelty and rewrites.
+
 References:
 - Rocks: https://suckless.org/rocks/
 - Sucks: https://suckless.org/sucks/
 - Harmful: https://harmful.cat-v.org/
+- Coupling (computer programming): https://en.wikipedia.org/wiki/Coupling_(computer_programming)
+- Cohesion (computer science): https://en.wikipedia.org/wiki/Cohesion_(computer_science)
+- Dependent type: https://en.wikipedia.org/wiki/Dependent_type
+- Region-based memory management: https://en.wikipedia.org/wiki/Region-based_memory_management
+- The Unix Programming Environment (Kernighan & Pike): https://en.wikipedia.org/wiki/The_Unix_Programming_Environment
+- Types and Programming Languages (Pierce): https://en.wikipedia.org/wiki/Types_and_Programming_Languages
 
 ## Software That Sucks (and Is Considered Harmful)
 

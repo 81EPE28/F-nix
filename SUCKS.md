@@ -1,5 +1,16 @@
 # Software That Sucks (Finix Purge List)
 
+Prioritize decades of known computer science research and proven, useful software over hype or rewrites.
+
+## References (Books & Wikipedia)
+
+- Coupling (computer programming): https://en.wikipedia.org/wiki/Coupling_(computer_programming)
+- Cohesion (computer science): https://en.wikipedia.org/wiki/Cohesion_(computer_science)
+- Dependent type: https://en.wikipedia.org/wiki/Dependent_type
+- Region-based memory management: https://en.wikipedia.org/wiki/Region-based_memory_management
+- The Unix Programming Environment (Kernighan & Pike): https://en.wikipedia.org/wiki/The_Unix_Programming_Environment
+- Types and Programming Languages (Pierce): https://en.wikipedia.org/wiki/Types_and_Programming_Languages
+
 | Category | Purge (Sucks) | Finix Replacement |
 | :--- | :--- | :--- |
 | Init / Supervision | `systemd`, `OpenRC`, `SysVinit` | `finit` + POSIX `rc` |
