@@ -25,6 +25,7 @@ Live reality-check log tracking verified derivation counts, built artifacts, and
 
 ## Active & Upcoming Tasks
 
+- [ ] **Find and remove all software that sucks (`SUCKS.md` / `rocks-and-sucks.md`):** Audit `F-nix` (`modules/`, `overlays/`, `pkgs/`) and `F-pkgs` (`pkgs/`, `default.nix`) to locate and purge `gnumake`, `sh`, `glibc`, `gcc`/`clang`, `cmake`/`meson`/`autotools`/`ninja`, `GNU coreutils`/`util-linux`, `PAM`/`sudo`/`polkit`, `udev`/`mdevd` (`skalibs`), `ncurses`/`readline`/`libedit`/`glib`/`GMP`/`OpenSSL`, and `D-Bus`.
 - [ ] **Add standalone packages to `F-pkgs` (`qbe`, `cproc`, `sbase`, `ubase`, `oksh`, `samurai`, `sdhcp`):** Keep each derivation small and self-contained in `~/Documents/F-pkgs/pkgs/`.
 - [ ] **Wire `F-pkgs` into `F-nix` (`lon.nix` now, `nixtamal` later):** Consume `F-pkgs` packages in `F-nix` without adding bloat to `F-nix`.
 - [ ] **Static suckless / `oasislinux` desktop layer:** Add minimal windowing/terminal/device tools once static base utilities are verified.
