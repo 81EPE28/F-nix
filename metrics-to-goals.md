@@ -13,8 +13,9 @@
 | `tcc-musl-leaf-probe` | 284 | Verified leaf floor |
 | `pkgs.minimal-bootstrap.musl` / `musl-tcc` / `tinycc-bootstrappable.compiler` | 283 / 244 / 153 | Verified |
 
-## First Sin & Causal Chains
+## Original Sin, First Sin & Causal Chains
 
+0. **Original Sin — Nixpkgs (`sources.nixpkgs` / `pkgs.*` / NixOS module graph)**: The root source of heavyweight toolchains, shell/fetch helpers, FHS/systemd assumptions, and default bloat—to be fixed right after the current source/module cleanup.
 1. **First Sin — `stdenvNoCC` / `mkShellNoCC` & `pkgs.*` build/fetch helpers**: Anchors derivations to Nixpkgs setup hooks and bootstrap toolchains.
 2. **`finix-shell.drv` -> `dash-0.5.13.5.drv` (`F-pkgs`) -> `stdenv-linux-no-cc.drv`**: Pulls `gcc-16.2.0.drv`, `glibc-2.44.drv`, and `coreutils-static-9.11.drv` into the `1,286`-`.drv` closure.
 3. **`mk-tcc-pkg.nix` (`stdenvNoCC` + `pkgs.gnumake` + `pkgs.fetchurl`)**: Propagates `python3`, `gcc-16.2.0`, `glibc-2.44`, `gnumake`, `perl-5`, and `bison-3` until replaced by `builtins.derivation` + `builtins.fetchurl` + `tinycc-musl` + `bootMusl`.
@@ -54,6 +55,6 @@
 
 ## Next
 
-- [ ] Port `F-pkgs/pkgs/mk-tcc-pkg.nix` and `F-pkgs/default.nix` off `stdenvNoCC` / `pkgs.fetch*` to `builtins.derivation` + `builtins.fetchurl` + `tinycc-musl` + `bootMusl`, then re-check `finix-shell.drv`.
+- [ ] Clean current source/module files in `F-nix` and `F-pkgs` (First Sin, non-POSIX flags, opt-in defaults, and decorative code).
+- [ ] Address the Original Sin (Nixpkgs/NixOS dependency graph) right after current source cleanup, then re-check closures.
 - [ ] Move `sdhcp` to `F-pkgs` and add `mrsh`, `smdev`, `nldev`, and `sinit` as static `musl` packages.
-- [ ] Strip the audited `F-nix` bloat (`userborn`, `shadow`, `procps`, `nettools`, `jq`, `bootspec`, `busybox`, `runtimeShell`, and eager `modules/default.nix` imports).
