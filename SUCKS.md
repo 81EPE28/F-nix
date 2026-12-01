@@ -14,3 +14,6 @@
 | Core Libraries | `glib`, `GMP`, `ncurses`, `readline`, `libedit`, `OpenSSL` | Raw C/POSIX, `BearSSL` / `LibreSSL` |
 | Docs / Metadata | `texinfo` (`info`), GLib `pkg-config` | `mandoc`, `pkgconf` |
 | Desktop / GUI | `GNOME`, `KDE`, `GTK`, `Qt`, `D-Bus` | `dwm`, `st`, `dmenu`, `slock`, `surf` |
+
+- **agetty** (`util-linux`): Bloated TTY line-discipline/login wrapper; prefer `ubase` `getty` or minimal TTY handling.
+- **grub**: Heavyweight bootloader with filesystem drivers, scripting, and configuration bloat; prefer leaner boot / direct kernel boot.
