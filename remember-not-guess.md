@@ -29,6 +29,7 @@ Single source of truth for what has already been built, pinned, and verified acr
 
 ## 3. Verified Probes & Modules (`~/Documents/F-nix` & `~/Documents/Fnixos`)
 
+- **Shell & Module Cleanup (`F-nix`)**: `nixfmt-tree` removed from `flake.nix` and `nixfmt`/`statix` removed from `shell.nix` (`4b6f28d`); `glibc` `/etc/rpc` removed in `modules/networking/default.nix` (`3f9199b`); `glibc`/`info` hint and `policycoreutils` note cleaned in `modules/environment/default.nix` and `modules/finit/tmpfiles.nix`.
 - **`F-nix#musl-tcc-probe`** (`pkgs/minimal-bootstrap.nix`): Built & executed (`finix-musl-tcc-ok`, `726` `.drv`s, `readelf -d`: no dynamic section).
 - **POSIX Shell Cleanup (`F-nix`)**: non-POSIX shell tests already removed from `modules/boot/default.nix` and `modules/finit/switch-to-configuration.sh`.
 - **Existing Modules in `F-nix` / `Fnixos` (Do Not Recreate From Scratch)**:
