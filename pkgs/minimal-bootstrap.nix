@@ -14,11 +14,18 @@ let
   tinyccCompiler = resolvedFPkgs.tccCompiler;
   tinyccLibs = resolvedFPkgs.tccLibs;
   bootMusl = resolvedFPkgs.bootMusl;
+  mkdirBin = "${resolvedFPkgs.sbase}/bin";
   shBin =
     if builderBin != null then
       builderBin
     else
       "${resolvedFPkgs.dash}/bin/dash";
+  probeSrc = builtins.toFile "probe.c" ''
+    #include <unistd.h>
+    int main(void) {
+      return write(1, "ok\n", 3) < 0 ? 1 : 0;
+    }
+  '';
   mkProbe = name: outPath:
     builtins.derivation {
       inherit name system;
@@ -27,9 +34,9 @@ let
         "-c"
         ''
           set -e
+          export PATH="${mkdirBin}:$PATH"
           mkdir -p "$out/bin"
-          printf '#include <unistd.h>\nint main(void){return write(1,"ok\n",3)<0?1:0;}\n' > "$TMPDIR/probe.c"
-          "${tinyccCompiler}/bin/tcc" -static -B"${tinyccLibs}/lib" -I"${bootMusl}/include" -L"${bootMusl}/lib" "$TMPDIR/probe.c" -o "${outPath}"
+          "${tinyccCompiler}/bin/tcc" -static -B"${tinyccLibs}/lib" -I"${bootMusl}/include" -L"${bootMusl}/lib" "${probeSrc}" -o "${outPath}"
         ''
       ];
     };
