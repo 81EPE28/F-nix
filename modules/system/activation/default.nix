@@ -83,8 +83,8 @@ in
 
     shell = lib.mkOption {
       type = lib.types.str;
-      default = "${pkgs.runtimeShell}";
-      defaultText = lib.literalExpression "pkgs.runtimeShell";
+      default = lib.mkDefault "${config.programs.sh.package}/bin/sh";
+      defaultText = lib.literalExpression "${config.programs.sh.package}/bin/sh";
       description = "Shell interpreter path used by the generated activation script.";
     };
 
@@ -115,7 +115,10 @@ in
           }
         ) config.system.activation.scripts;
       in
-      pkgs.writeScript "activate" ''
+      pkgs.writeTextFile {
+        name = "activate";
+        executable = true;
+        text = ''
         #!${config.system.activation.shell}
 
         systemConfig='@systemConfig@'
@@ -139,6 +142,7 @@ in
 
         exit $_status
       '';
+      };
 
     system.activation.scripts.specialfs = ''
       mkdir -p /run /tmp /var
@@ -159,26 +163,27 @@ in
       "L+ /var/run - - - - /run"
     ];
 
-    system.activation.path = map lib.getBin [
-      config.programs.sbase.package
-      pkgs.getent
-      pkgs.shadow
-      pkgs.nettools # needed for hostname
-    ];
+    system.activation.path = map lib.getBin (
+      [
+        config.programs.sbase.package
+        config.programs.sh.package
+      ]
+      ++ lib.optional (pkgs ? ubase) pkgs.ubase
+      ++ lib.optional (pkgs ? shadow) pkgs.shadow
+    );
 
-    system.topLevel = checkAssertWarn (
-      pkgs.stdenvNoCC.mkDerivation {
-        name = "finix-system";
+    system.topLevel = (checkAssertWarn (
+      pkgs.runCommand "finix-system" {
         preferLocalBuild = true;
         allowSubstitutes = false;
-        buildCommand = ''
+      } (''
             mkdir -p $out $out/bin
 
             echo -n "finix" > $out/nixos-version
 
             cp ${config.system.activation.out} $out/activate
 
-            substituteInPlace $out/activate --subst-var-by systemConfig $out
+            ${lib.getBin config.programs.sbase.package}/bin/sed -i "s|@systemConfig@|$out|g" $out/activate
 
             ln -sr ${config.boot.init} $out/init
             ln -s ${config.environment.path} $out/sw
@@ -192,7 +197,7 @@ in
           ''
           + lib.optionalString config.boot.kernel.enable ''
             ln -s ${config.boot.kernelPackages.kernel}/${
-              config.boot.kernelPackages.kernel.target or pkgs.stdenv.hostPlatform.linux-kernel.target
+              config.boot.kernelPackages.kernel.target or "bzImage"
             } $out/kernel
             ln -s ${config.system.modulesTree} $out/kernel-modules
             ln -s ${config.hardware.firmware}/lib/firmware $out/firmware
@@ -202,22 +207,24 @@ in
           ''
           + ''
             cp ${../../finit/switch-to-configuration.sh} $out/bin/switch-to-configuration
-            substituteInPlace $out/bin/switch-to-configuration \
-              --subst-var out \
-              --subst-var-by sh ${config.programs.sh.package} \
-              --subst-var-by distroId finix \
-              --subst-var-by finit ${config.finit.package} \
-              --subst-var-by logger ${config.programs.sh.package} \
-              --subst-var-by installHook ${config.providers.bootloader.installHook} \
-              --subst-var-by inhibitCheck ${config.system.build.checkSwitchInhibitors}
+            ${lib.getBin config.programs.sbase.package}/bin/sed -i \
+              -e "s|@out@|$out|g" \
+              -e "s|@shell@|${lib.getExe config.programs.sh.package}|g" \
+              -e "s|@sh@|${lib.getExe config.programs.sh.package}|g" \
+              -e "s|@distroId@|finix|g" \
+              -e "s|@finit@|${config.finit.package}|g" \
+              -e "s|@logger@|${config.programs.sh.package}|g" \
+              -e "s|@installHook@|${config.providers.bootloader.installHook}|g" \
+              -e "s|@inhibitCheck@|${config.system.build.checkSwitchInhibitors}|g" \
+              $out/bin/switch-to-configuration
           ''
           + lib.optionalString config.boot.bootspec.enable ''
             ${config.boot.bootspec.writer}
           ''
           + lib.optionalString (config.boot.bootspec.enable && config.boot.bootspec.enableValidation) ''
             ${config.boot.bootspec.validator} "$out/${config.boot.bootspec.filename}"
-          '';
-      }
-    );
+          ''
+      )
+    ));
   };
 }

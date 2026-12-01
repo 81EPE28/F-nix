@@ -1,10 +1,5 @@
-<<<<<<< HEAD
-#!@bash@/bin/bash
-set -euo pipefail
-=======
 #!@shell@
 set -eu
->>>>>>> c5ac3e0 (finit/activation: use POSIX sh and default to dash)
 
 out="@out@"
 localeArchive="@localeArchive@"

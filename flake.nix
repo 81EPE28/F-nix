@@ -5,12 +5,20 @@
     { self }:
     let
       sources = import ./lon.nix;
-      lib = import (sources.nixpkgs + "/lib");
 
       systems = [
         "x86_64-linux"
         "aarch64-linux"
       ];
+
+      forSystems =
+        f:
+        builtins.listToAttrs (
+          map (system: {
+            name = system;
+            value = f system;
+          }) systems
+        );
 
       mkFPkgs =
         system:
@@ -49,19 +57,20 @@
           ...
         }:
         let
-          config = lib.evalModules {
+          resolvedLib = if lib != null then lib else import (sources.nixpkgs + "/lib");
+          config = resolvedLib.evalModules {
             class = "nixos";
-            specialArgs = lib.recursiveUpdate { modules = self.nixosModules; } specialArgs;
+            specialArgs = resolvedLib.recursiveUpdate { modules = self.nixosModules; } specialArgs;
             modules = [ self.nixosModules.default ] ++ modules;
           };
         in
         config
         // {
           inherit (config._module.args) pkgs;
-          inherit lib;
+          lib = resolvedLib;
         };
 
-      packages = lib.genAttrs systems (
+      packages = forSystems (
         system:
         let
           fp = mkFPkgs system;
@@ -81,7 +90,7 @@
         }
       );
 
-      devShells = lib.genAttrs systems (
+      devShells = forSystems (
         system:
         let
           fp = mkFPkgs system;

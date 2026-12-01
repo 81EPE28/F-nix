@@ -5,66 +5,62 @@
   ...
 }:
 let
-  empty = pkgs.writeText "no-inhibitors" "{}";
+  shBin = "${lib.getBin config.programs.sh.package}/bin/sh";
+  sbaseBin = "${lib.getBin config.programs.sbase.package}/bin";
 
-  checkSwitchInhibitors = pkgs.writeShellApplication {
+  renderInhibitors =
+    inhibitors:
+    lib.concatStringsSep "\n" (
+      lib.mapAttrsToList (k: v: "${k}=${v}") inhibitors
+    )
+    + lib.optionalString (inhibitors != { }) "\n";
+
+  empty = pkgs.writeText "no-inhibitors" "";
+
+  checkSwitchInhibitors = pkgs.writeTextFile {
     name = "check-switch-inhibitors";
-    runtimeInputs = [ pkgs.jq ];
+    executable = true;
+    destination = "/bin/check-switch-inhibitors";
     text = ''
-      incoming="$1"
+      #!${shBin}
+      set -eu
+      PATH="${sbaseBin}"
+      export PATH
 
+      incoming="$1"
       exec >&2
 
       current_inhibitors="/run/current-system/switch-inhibitors"
-      if [ ! -f "$current_inhibitors" ]; then
-        current_inhibitors="${empty}"
-      fi
+      [ -f "$current_inhibitors" ] || current_inhibitors="${empty}"
 
       new_inhibitors="$incoming/switch-inhibitors"
-      if [ ! -f "$new_inhibitors" ]; then
-        new_inhibitors="${empty}"
-      fi
+      [ -f "$new_inhibitors" ] || new_inhibitors="${empty}"
 
-      echo -n "checking switch inhibitors..."
+      printf "checking switch inhibitors..."
 
-      diff="$(
-        jq \
-          --raw-output \
-          --null-input \
-          --rawfile current "$current_inhibitors" \
-          --rawfile newgen "$new_inhibitors" \
-        '
-          ($current | fromjson) as $old |
-          ($newgen | fromjson) as $new |
-          $old |
-          to_entries |
-          map(
-            select(.key | in ($new)) |
-            select(.value != $new.[.key]) |
-            [ .key, ":", .value, "->", $new.[.key] ] | join(" ")
-          ) |
-          join("\n")
-        ' \
-      )"
+      diff=""
+      while IFS= read -r line; do
+        [ -n "$line" ] || continue
+        key="''${line%%=*}"
+        old_val="''${line#*=}"
+        new_line="$(grep -F -m 1 "$key=" "$new_inhibitors" || true)"
+        if [ -n "$new_line" ] && [ "''${new_line%%=*}" = "$key" ]; then
+          new_val="''${new_line#*=}"
+          if [ "$old_val" != "$new_val" ]; then
+            diff="''${diff}''${key} : ''${old_val} -> ''${new_val}
+      "
+          fi
+        fi
+      done < "$current_inhibitors"
 
       if [ -n "$diff" ]; then
-        echo
-        echo "there are changes to critical components of the system:"
-        echo
-        echo "$diff"
-        echo
-        echo "switching into this system is not recommended"
-        echo "you probably want to run 'nixos-rebuild boot' and reboot your system instead"
-        echo
-        echo "if you really want to switch into this configuration directly, then"
-        echo "you can set NIXOS_NO_CHECK=1 to ignore switch inhibitors"
-        echo
-        echo "WARNING: doing so might cause the switch to fail or your system to become unstable"
-        echo
-
+        printf "\nthere are changes to critical components of the system:\n\n%s\n" "$diff"
+        printf "switching into this system is not recommended\n"
+        printf "you probably want to run 'switch-to-configuration boot' and reboot instead\n\n"
+        printf "if you really want to switch into this configuration directly, set NIXOS_NO_CHECK=1\n"
         exit 1
       else
-        echo " done"
+        printf " done\n"
       fi
     '';
   };
@@ -81,7 +77,9 @@ in
   };
 
   config = {
-    system.build.inhibitSwitch = pkgs.writers.writeJSON "switch-inhibitors" config.system.switch.inhibitors;
-    system.build.checkSwitchInhibitors = lib.getExe checkSwitchInhibitors;
+    system.build.inhibitSwitch = pkgs.writeText "switch-inhibitors" (
+      renderInhibitors config.system.switch.inhibitors
+    );
+    system.build.checkSwitchInhibitors = "${checkSwitchInhibitors}/bin/check-switch-inhibitors";
   };
 }

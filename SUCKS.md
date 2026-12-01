@@ -1,5 +1,7 @@
 # Software That Sucks (Finix Purge List)
 
+# Inspiration and priority https://github.com/oasislinux/oasis
+
 Prioritize decades of known computer science research and proven, useful software over hype or rewrites.
 
 ## Guiding Rules (KISS)
@@ -49,3 +51,21 @@ Prioritize decades of known computer science research and proven, useful softwar
 - **`oksh` / `mksh`**: Carries legacy KornShell interactive line-editing (`emacs.c`/`vi.c`) and `curses` hooks; prefer pure POSIX `mrsh` where interactive editing is unneeded.
 - **`agetty` (`util-linux`)**: Bloated TTY/login wrapper; prefer `ubase` `getty`.
 - **`grub`**: Heavyweight bootloader with filesystem drivers and scripting; prefer leaner boot / direct kernel boot.
+musl instead of glibc
+sbase instead of coreutils
+ubase instead of util-linux
+pigz instead of gzip
+mandoc instead of man-db
+bearssl instead of openssl
+oksh instead of bash
+sdhcp instead of dhclient or dhcpcd
+vis instead of vim or emacs
+byacc instead of bison
+perp and sinit instead of sysvinit or systemd
+netsurf instead of chromium or firefox
+samurai instead of ninja
+velox instead of Xorg
+netbsd-curses instead of ncurses
+
+
+https://github.com/oasislinux/oasis
