@@ -1,4 +1,5 @@
 {
+  pkgs ? null,
   fPkgs ? null,
   system ? builtins.currentSystem,
   builderBin ? "/bin/sh",
