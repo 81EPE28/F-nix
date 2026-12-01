@@ -29,7 +29,7 @@ Live reality-check log tracking verified derivation counts, built artifacts, and
 - [ ] **Wire `F-pkgs` into `F-nix` (`lon.nix` now, `nixtamal` later):** Consume `F-pkgs` packages in `F-nix` without adding bloat to `F-nix`.
 - [ ] **Static suckless / `oasislinux` desktop layer:** Add minimal windowing/terminal/device tools once static base utilities are verified.
 - [ ] **Replace `mdevd` with suckless `smdev` (+ `nldev`):** Package `smdev` and `nldev` in `F-pkgs`, add a `services.smdev` module in `F-nix`, and drop `mdevd` (`skalibs`) support once verified.
-- [ ] **Parameterize static vs. non-static builds via helper functions:** Add a builder/selector helper (e.g., `{ static ? true, ... }`) instead of hardcoding static or dynamic linking across packages and modules.
+- [x] **Parameterize static vs. non-static builds via helper functions:** Added `static ? true` to `F-pkgs/pkgs/mk-tcc-pkg.nix` instead of hardcoding `-static`.
 
 ## Command Reality-Check Log
 
