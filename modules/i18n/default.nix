@@ -6,21 +6,11 @@
 }:
 {
   options.i18n = {
-    glibcLocales = lib.mkOption {
+    localeArchive = lib.mkOption {
       type = lib.types.nullOr lib.types.path;
       default = null;
-      defaultText = lib.literalExpression ''
-        pkgs.glibcLocales.override {
-          allLocales = lib.any (x: x == "all") config.i18n.supportedLocales;
-          locales = config.i18n.supportedLocales;
-        }
-      '';
-      example = lib.literalExpression "pkgs.glibcLocales";
       description = ''
-        Customized pkg.glibcLocales package.
-
-        Changing this option can disable handling of i18n.defaultLocale
-        and supportedLocale.
+        Optional path to a prebuilt locale archive directory.
       '';
     };
 
@@ -80,31 +70,28 @@
       ];
       description = ''
         List of locales that the system should support.  The value
-        `"all"` means that all locales supported by
-        Glibc will be installed.  A full list of supported locales
-        can be found at <https://sourceware.org/git/?p=glibc.git;a=blob;f=localedata/SUPPORTED>.
+        `"all"` means all configured locales will be included.
       '';
     };
   };
 
   config = {
     environment.systemPackages =
-      # We increase the priority a little, so that plain glibc in systemPackages can't win.
-      lib.optional (config.i18n.glibcLocales != null && config.i18n.supportedLocales != [ ]) (
-        lib.setPrio (-1) config.i18n.glibcLocales
+      lib.optional (config.i18n.localeArchive != null && config.i18n.supportedLocales != [ ]) (
+        lib.setPrio (-1) config.i18n.localeArchive
       );
 
     finit.environment = lib.mkIf (config.i18n.supportedLocales != [ ]) (
       {
         LANG = config.i18n.defaultLocale;
       }
-      // lib.optionalAttrs (config.i18n.glibcLocales != null) {
-        LOCALE_ARCHIVE = "${config.i18n.glibcLocales}/lib/locale/locale-archive";
+      // lib.optionalAttrs (config.i18n.localeArchive != null) {
+        LOCALE_ARCHIVE = "${config.i18n.localeArchive}/lib/locale/locale-archive";
       }
       // config.i18n.extraLocaleSettings
     );
 
-    # ‘/etc/locale.conf’ is used by systemd.
+    # System-wide locale settings for finit and user sessions.
     environment.etc."locale.conf".text = ''
       LANG=${config.i18n.defaultLocale}
       ${lib.concatStringsSep "\n" (

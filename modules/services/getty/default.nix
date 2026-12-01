@@ -25,8 +25,8 @@ in
         The package to use for `getty`.
       '';
       example = lib.literalExpression ''
-        pkgs.util-linux // {
-          mainProgram = "agetty";
+        pkgs.ubase // {
+          mainProgram = "getty";
         };
       '';
     };
