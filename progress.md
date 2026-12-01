@@ -95,3 +95,10 @@ Live reality-check log tracking verified derivation counts, built artifacts, and
 - **Total closure `.drv` count**: `808` (`-478` vs `1286`-`.drv` `finix-shell.drv` baseline; `+524` vs `284`-`.drv` `tcc-musl-leaf-probe.drv`)
 - **Pattern counts**: `stage0` (`1`), `mes-0` (`3`), `tinycc` (`61`), `gcc-16.2.0` (`6`), `glibc-2.44` (`4`), `python3` (`1`), `perl-5` (`6`), `bison-3` (`4`), `gnumake` (`8`)
 - **Takeaway**: Bypassing `stdenvNoCC` / `fPkgs.dash` drops `python3` from `59` to `1` and `glibc-2.44` from `5` to `4`, while `pkgs.*` tools in `TOOL_PATH` still account for the remaining `gcc-16.2.0` (`6`) and `glibc-2.44` (`4`) requisites.
+
+## `dash-0.5.13.5-builtins-fetch` Closure Snapshot (2026-11-30)
+
+- **Derivation**: `/nix/store/zv1rv0ld7j5xdnm70w626562ad2mc4nh-dash-0.5.13.5-builtins-fetch.drv` (`builtins.derivation` with `builtins.fetchurl`, `tinycc-musl`, `bootMusl`, `minimal-bootstrap.bash` + `mb.*` tools)
+- **Total closure `.drv` count**: `286` (`-1000` vs `1286`-`.drv` `finix-shell.drv` baseline; `-495` vs `781`-`.drv` `dash-0.5.13.5-mb.drv`; `+2` vs `284`-`.drv` `tcc-musl-leaf-probe.drv`)
+- **Pattern counts**: `stage0` (`1`), `mes-0` (`3`), `tinycc` (`44`), `gcc-16.2.0` (`0`), `glibc-2.44` (`0`), `python3` (`0`), `perl-5` (`0`), `bison-3` (`0`), `gnumake` (`3`), `curl` (`0`)
+- **Takeaway**: Using `builtins.fetchurl` instead of `pkgs.fetchurl` (`fPkgs.dash.src`) removes the `curl`/`glibc-2.44`/`gcc-16.2.0`/`python3` chain, bringing `dash` within 2 `.drv`s of the `284`-`.drv` leaf probe.
