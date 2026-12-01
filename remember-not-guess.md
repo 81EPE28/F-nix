@@ -16,18 +16,7 @@ Single source of truth for what has already been built, pinned, and verified acr
   - **Rule**: Never use `pkgs.pkgsMusl` to compile packages in `F-pkgs` (it triggers a 242-`.drv` cross-build of `python3`/`tzdata`/`tcl`). Use `mkTccPkg` for standalone C/Makefile tools not in `pkgsStatic`.
   - **Rule**: Always `git add` new `.nix` files in `F-pkgs` before `nix build`, and match imported function arguments in `default.nix`.
 
-## 2. Built & Verified Static Packages (`F-pkgs`)
-
-| Attribute | Source / Recipe | Revision / Pin | Hash | Verification |
-| :--- | :--- | :--- | :--- | :--- |
-| `F-pkgs#sbase` | `git://git.suckless.org/sbase` | `055cc1ae1b3a13c3d8f25af0a4a3316590efcd48` | `sha256-brL6NL3xv0ZrAO9hWJRr1wQy6//UzwoF0Hxreqzar50=` | Built & ran `./result/bin/ls`; `readelf -d`: no dynamic section |
-| `F-pkgs#ubase` | `git://git.suckless.org/ubase` | `e8249b40858651f60f9f7d6a5a68567c32a99c58` | `sha256-/XwDmhIBjISUyS1hBMcfBe5i4ISKj6sJTGb4lYfJqO0=` | Built; `readelf -d ./result/bin/dmesg`: no dynamic section |
-| `F-pkgs#qbe` | `git://c9x.me/qbe.git` | `HEAD` | `sha256-o3yvzGoGZR81kJOMN76Gh8CS4L8mSQx2VzMWqgfVhS4=` | Source pinned & built via `mkTccPkg` |
-| `F-pkgs#cproc` | `https://git.sr.ht/~mcf/cproc` | `d1c53ddf73d7c3f05e3a3e2c7a49506a2e0425a8` | `sha256-u9zlMI0NOLUXCXtEWw/c8gOgqeH6yAq+ZIqIoywPitU=` | Built & verified; `readelf -d ./result/bin/cproc`: no dynamic section |
-| `F-pkgs#dash` | `http://gondor.apana.org.au/~herbert/dash/files/dash-0.5.13.5.tar.gz` (`pkgs/dash.nix`) | `0.5.13.5` | `sha256-QAkBAaKkkfE+kB09SOkEFPJmNGKLm//zX/VANjwien0=` | Built via `mkTccPkg` (`269064` bytes); `readelf -d`: no dynamic section |
-| `F-pkgs#samurai` | `https://github.com/michaelforney/samurai.git` (`pkgs/samurai.nix` @ `eb87e7e2af5184df6679014a597bf922579a9b99`) | `b37524dbb762adfd140e5c306fc4b1aa258971bf` | `sha256-dBRshHereMM1s63zsWZPFATXCDXV5VG5eq4hoQayMLY=` | Built via `mkTccPkg`; `readelf -d ./result-1/bin/samu`: no dynamic section |
-
-## 3. Verified Probes & Modules (`F-nix`)
+## 2. Verified Probes & Modules (`F-nix`)
 
 - **Repo Boundary Rule (`F-nix` vs. `F-pkgs`)**: Keep `F-nix` free of hardcoded package/toolchain shell wrappers; put standalone packages and minimal shell helpers in `F-pkgs`.
 - **Shell & Module Cleanup (`F-nix`)**: `nixfmt-tree` removed from `flake.nix` and `nixfmt`/`statix` removed from `shell.nix` (`4b6f28d`); `glibc` `/etc/rpc` removed in `modules/networking/default.nix` (`3f9199b`); `glibc`/`info` hint and `policycoreutils` note cleaned in `modules/environment/default.nix` and `modules/finit/tmpfiles.nix`.
@@ -40,4 +29,3 @@ Single source of truth for what has already been built, pinned, and verified acr
   - `modules/finit/` (`default.nix`, `initrd.nix`, `mount.nix`, `tty.nix`, `tmpfiles.nix`, `switch-to-configuration.sh`)
   - `overlays/decoupling-init.nix`
   - `pkgs/finix-setup/` (`default.nix`, `finix-setup.c`)
-
