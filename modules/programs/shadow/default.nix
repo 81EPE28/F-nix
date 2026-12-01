@@ -13,11 +13,6 @@ let
 
   encryptMethod = lib.toLower cfg.settings.ENCRYPT_METHOD;
 
-  session_rundir =
-    if config.services.seatd.enable then
-      "session optional ${pkgs.pam_rundir}/lib/security/pam_rundir.so"
-    else
-      false;
 in
 {
   options.programs.shadow = {
@@ -154,72 +149,6 @@ in
   config = lib.mkIf cfg.enable {
     environment.etc."security/limits.conf".text = lib.mkDefault "";
     environment.etc."login.defs".source = format.generate "login.defs" cfg.settings;
-
-    security.pam.services.login = {
-      text = ''
-        # Account management.
-        account required pam_unix.so # unix (order 10900)
-
-        # Authentication management.
-        auth optional pam_unix.so likeauth nullok # unix-early (order 11500)
-        auth sufficient pam_unix.so likeauth nullok try_first_pass # unix (order 12800)
-        auth required pam_deny.so # deny (order 13600)
-
-        # Password management.
-        password sufficient pam_unix.so nullok ${encryptMethod} # unix (order 10200)
-
-        # Session management.
-        session required pam_env.so conffile=/etc/security/pam_env.conf readenv=0 # env (order 10100)
-        session required pam_unix.so # unix (order 10200)
-        session required pam_loginuid.so # loginuid (order 10300)
-        session required pam_limits.so conf=/etc/security/limits.conf
-        session required ${pkgs.util-linux.lastlog}/lib/security/pam_lastlog2.so silent # lastlog (order 10700)
-
-        ${lib.optionalString (session_rundir != false) session_rundir}
-      '';
-    };
-
-    security.pam.services.su = {
-      text = ''
-        # Account management.
-        account required pam_unix.so # unix (order 10900)
-
-        # Authentication management.
-        auth sufficient pam_rootok.so # rootok (order 10200)
-        auth required pam_faillock.so # faillock (order 10400)
-        auth sufficient pam_unix.so likeauth try_first_pass # unix (order 11500)
-        auth required pam_deny.so # deny (order 12300)
-
-        # Password management.
-        password sufficient pam_unix.so nullok ${encryptMethod} # unix (order 10200)
-
-        # Session management.
-        session required pam_env.so conffile=/etc/security/pam_env.conf readenv=0 # env (order 10100)
-        session required pam_unix.so # unix (order 10200)
-        session required pam_limits.so
-      ''
-      + lib.optionalString config.programs.xorg.enable or false ''
-        session optional pam_xauth.so systemuser=99 xauthpath=${pkgs.xauth}/bin/xauth # xauth (order 12100)
-      '';
-    };
-
-    security.pam.services.passwd = {
-      text = ''
-        # Account management.
-        account required pam_unix.so # unix (order 10900)
-
-        # Authentication management.
-        auth sufficient pam_unix.so likeauth try_first_pass # unix (order 11500)
-        auth required pam_deny.so # deny (order 12300)
-
-        # Password management.
-        password sufficient pam_unix.so nullok ${encryptMethod} # unix (order 10200)
-
-        # Session management.
-        session required pam_env.so conffile=/etc/security/pam_env.conf readenv=0 # env (order 10100)
-        session required pam_unix.so # unix (order 10200)
-      '';
-    };
 
     security.wrappers =
       let

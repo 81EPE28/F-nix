@@ -53,7 +53,6 @@ final: prev: {
 
   libusb1 = prev.libusb1.override { udev = final.libudev-zero; };
 
-  linux-pam = prev.linux-pam.override { withLogind = false; };
 
   lvm2 = prev.lvm2.override { udevSupport = false; };
 

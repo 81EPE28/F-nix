@@ -26,3 +26,4 @@
 - `system/nixos-compat.nix`: Replaced `writeShellScriptBin` (`sh`) on `systemd-tmpfiles` shim with `writeTextFile` + `lib.getExe config.programs.sh.package`.
 - `environment/etc/default.nix` & `modules/default.nix`: Confirmed `etc` activation uses `config.programs.sh.package` and default module list stays minimal; removed leftover systemd comment in `etc/default.nix`.
 - `shell agnosticism`: Removed standalone shell name references across `F-nix` docs/modules so `modules/programs/sh/default.nix` remains the single default selection point.
+- `security/pam`: Removed `modules/security/pam` and decoupled `wrappers`, `i18n`, `shadow`, `without-systemd` overlay, and docs from PAM.
