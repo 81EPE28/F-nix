@@ -127,10 +127,6 @@ in
       '';
 
       hostid = lib.mkIf (cfg.hostId != null) { source = hostidFile; };
-    }
-    // lib.optionalAttrs (pkgs.stdenv.hostPlatform.libc == "glibc") {
-      # /etc/rpc: RPC program numbers.
-      rpc.source = pkgs.stdenv.cc.libc.out + "/etc/rpc";
     };
   };
 }
