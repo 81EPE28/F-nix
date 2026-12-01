@@ -7,9 +7,9 @@
       "owner": "81EPE28",
       "repo": "F-pkgs",
       "branch": "main",
-      "revision": "a7a1e334ed4e6e33b7bd968e6fef8426de175f06",
-      "url": "https://github.com/81EPE28/F-pkgs/archive/a7a1e334ed4e6e33b7bd968e6fef8426de175f06.tar.gz",
-      "hash": "sha256-YtPkpeC5yMJ3y/j7d612ei+0IjOxDsdFdBzyIHPdPXg="
+      "revision": "5fe6b32366ab21061f2c6ece419486f0374ed302",
+      "url": "https://github.com/81EPE28/F-pkgs/archive/5fe6b32366ab21061f2c6ece419486f0374ed302.tar.gz",
+      "hash": "sha256-J0ECzaL6rJbLsebvfu280sIqHmNI/fcLaN3FKCZC6hI="
     },
     "nixpkgs": {
       "type": "GitHub",
@@ -17,9 +17,9 @@
       "owner": "nixos",
       "repo": "nixpkgs",
       "branch": "nixos-unstable",
-      "revision": "04906337b6d53e8bb0eaf0470ae9f070a4d4eb55",
-      "url": "https://github.com/nixos/nixpkgs/archive/04906337b6d53e8bb0eaf0470ae9f070a4d4eb55.tar.gz",
-      "hash": "sha256-lME2lHoDHAaSHP3/okgiVoJ0icVEvsQH8LeU3We7tcc="
+      "revision": "e713fda5ec9fad59317d86214b1ee646a11896ea",
+      "url": "https://github.com/nixos/nixpkgs/archive/e713fda5ec9fad59317d86214b1ee646a11896ea.tar.gz",
+      "hash": "sha256-OKvZpNQnLc24N/vuklyiHDYmFT4ZQRb5b3Rovh1/Hkg="
     }
   }
 }
