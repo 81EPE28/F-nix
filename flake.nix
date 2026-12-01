@@ -11,18 +11,15 @@
       fPkgsSrc =
         if envFPkgs != "" then
           (if builtins.substring 0 1 envFPkgs == "/" then /. + envFPkgs else /. + builtins.getEnv "PWD" + "/${envFPkgs}")
-        else if sources ? f_pkgs then
-          sources.f_pkgs
-        else
-          builtins.fetchGit {
+        else sources.f_pkgs or (builtins.fetchGit {
             url = "https://github.com/F-pkgs.git";
             ref = "main";
             rev = "d5e90f90275fe629ab29e26616aa86ea563143c2";
-          };
+          });
       hasFPkgs = true;
       fPkgs = import fPkgsSrc { };
 
-      finixPkgsOverlay = final: prev:
+      finixPkgsOverlay = _: _:
         lib.optionalAttrs hasFPkgs {
           inherit (fPkgs) bootMusl;
           inherit (fPkgs) cproc;
