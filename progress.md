@@ -28,6 +28,7 @@ Live reality-check log tracking verified derivation counts, built artifacts, and
 - [ ] **Add standalone packages to `F-pkgs` (`qbe`, `cproc`, `sbase`, `ubase`, `oksh`, `samurai`, `sdhcp`):** Keep each derivation small and self-contained in `~/Documents/F-pkgs/pkgs/`.
 - [ ] **Wire `F-pkgs` into `F-nix` (`lon.nix` now, `nixtamal` later):** Consume `F-pkgs` packages in `F-nix` without adding bloat to `F-nix`.
 - [ ] **Static suckless / `oasislinux` desktop layer:** Add minimal windowing/terminal/device tools once static base utilities are verified.
+- [ ] **Replace `mdevd` with suckless `smdev` (+ `nldev`):** Package `smdev` and `nldev` in `F-pkgs`, add a `services.smdev` module in `F-nix`, and drop `mdevd` (`skalibs`) support once verified.
 
 ## Command Reality-Check Log
 
