@@ -81,3 +81,10 @@ Live reality-check log tracking verified derivation counts, built artifacts, and
 - **Total closure `.drv` count**: `1287` (`+1` over `1286`-`.drv` `finix-shell.drv` baseline)
 - **Pattern counts**: `stage0` (`1`), `mes-0` (`3`), `tinycc` (`61`), `gcc-16.2.0` (`6`), `glibc-2.44` (`5`), `python3` (`59`), `perl-5` (`6`), `bison-3` (`6`), `gnumake` (`8`)
 - **Takeaway**: `builderBin` avoids adding extra `stdenvNoCC` hook layers on top of `sbaseDirect`, while `python3` (`59`) and `glibc-2.44` (`5`) remain present via existing `fPkgs.dash` / `fPkgs.sbase` inputs until those base inputs themselves are built without `stdenvNoCC`.
+
+## `tcc-musl-leaf-probe` Benchmark (2026-11-30)
+
+- **Derivation**: `/nix/store/bsfks2dcaffw71mvdx7hwn0c6rr909k2-tcc-musl-leaf-probe.drv` (`builtins.derivation` using `tinycc-musl` + `musl` directly)
+- **Total closure `.drv` count**: `284` (`-1002` vs `1286`-`.drv` `finix-shell.drv` baseline)
+- **Pattern counts**: `stage0` (`1`), `mes-0` (`3`), `tinycc` (`44`), `gcc-16.2.0` (`0`), `glibc-2.44` (`0`), `python3` (`0`), `perl-5` (`0`), `bison-3` (`0`), `gnumake` (`3`)
+- **Takeaway**: Confirms `glibc-2.44`, `python3`, `gcc-16.2.0`, `perl-5`, and `bison-3` drop to `0` when bypassing `stdenvNoCC` and `stdenvNoCC`-built `fPkgs` inputs (`dash`/`sbase`).
