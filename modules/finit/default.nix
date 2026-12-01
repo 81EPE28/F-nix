@@ -40,13 +40,7 @@ in
     # TODO: decide a reasonable default here... user can override if needed
     finit.path = [
       pkgs.coreutils
-      pkgs.findutils
-      pkgs.gnugrep
-      pkgs.gnused
       cfg.package
-
-      # required by finit on shutdown
-      pkgs.util-linux.mount
 
       # for finit log rotation
       pkgs.gzip

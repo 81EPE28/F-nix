@@ -144,12 +144,9 @@ in
 
     system.activation.path = map lib.getBin [
       pkgs.coreutils
-      pkgs.gnugrep
-      pkgs.findutils
       pkgs.getent
       pkgs.shadow
       pkgs.nettools # needed for hostname
-      pkgs.util-linux # needed for mount and mountpoint
     ];
 
     system.topLevel = checkAssertWarn (
@@ -194,10 +191,10 @@ in
             cp ${../../finit/switch-to-configuration.sh} $out/bin/switch-to-configuration
             substituteInPlace $out/bin/switch-to-configuration \
               --subst-var out \
-              --subst-var-by bash ${pkgs.bash} \
+              --subst-var-by sh ${config.programs.sh.package} \
               --subst-var-by distroId finix \
               --subst-var-by finit ${config.finit.package} \
-              --subst-var-by logger ${pkgs.util-linuxMinimal} \
+              --subst-var-by logger ${config.programs.sh.package} \
               --subst-var-by coreutils ${pkgs.coreutils} \
               --subst-var-by installHook ${config.providers.bootloader.installHook} \
               --subst-var-by inhibitCheck ${config.system.build.checkSwitchInhibitors}
