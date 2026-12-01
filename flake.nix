@@ -66,8 +66,6 @@
           inherit lib;
         };
 
-      formatter = forAllSystems (pkgs: pkgs.nixfmt-tree);
-
       packages = forAllSystems (
         pkgs:
         let
