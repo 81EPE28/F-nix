@@ -4,6 +4,8 @@ Single source of truth for what has already been built, pinned, and verified acr
 
 ## 1. Verified Static Toolchains & Helpers (`F-pkgs`)
 
+USE URL's so it works on any machine no matter the location 
+
 - **Pinned Nixpkgs**: `import (import ./lon.nix).nixpkgs { system = "x86_64-linux"; }` (`lon.nix` + `lon.lock` committed in `F-pkgs`).
 - **Compiler & Libc (Zero `gcc`/`xgcc`/`glibc`)**:
   - `tccCompiler = pkgs.minimal-bootstrap.tinycc-musl.compiler;` (`tinycc-musl-unstable-2025-12-03-compiler`)

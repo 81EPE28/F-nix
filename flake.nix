@@ -7,36 +7,34 @@
       sources = import ./lon.nix;
       lib = import (sources.nixpkgs + "/lib");
 
-      envFPkgs = builtins.getEnv "LON_OVERRIDE_f_pkgs";
-      fPkgsSrc =
-        if envFPkgs != "" then
-          (if builtins.substring 0 1 envFPkgs == "/" then /. + envFPkgs else /. + builtins.getEnv "PWD" + "/${envFPkgs}")
-        else sources.f_pkgs or (builtins.fetchGit {
-            url = "https://github.com/F-pkgs.git";
-            ref = "main";
-            rev = "d5e90f90275fe629ab29e26616aa86ea563143c2";
-          });
-      hasFPkgs = true;
-      fPkgs = import fPkgsSrc { };
-
-      finixPkgsOverlay = _: _:
-        lib.optionalAttrs hasFPkgs {
-          inherit (fPkgs) bootMusl;
-          inherit (fPkgs) cproc;
-          inherit (fPkgs) dash;
-          inherit (fPkgs) qbe;
-          inherit (fPkgs) samurai;
-          inherit (fPkgs) sbase;
-          inherit (fPkgs) tccCompiler;
-          inherit (fPkgs) tccLibs;
-          inherit (fPkgs) ubase;
-        };
-
       systems = [
         "x86_64-linux"
         "aarch64-linux"
       ];
-      forAllSystems = f: lib.genAttrs systems (system: f (import sources.nixpkgs { inherit system; }));
+
+      mkFPkgs =
+        system:
+        import sources.f_pkgs {
+          inherit system;
+        };
+
+      finixPkgsOverlay = final: _:
+        let
+          fp = mkFPkgs final.stdenv.hostPlatform.system;
+        in
+        {
+          inherit (fp)
+            bootMusl
+            cproc
+            dash
+            qbe
+            samurai
+            sbase
+            tccCompiler
+            tccLibs
+            ubase
+            ;
+        };
     in
     {
       nixosModules = import ./modules;
@@ -63,35 +61,40 @@
           inherit lib;
         };
 
-      packages = forAllSystems (
-        pkgs:
+      packages = lib.genAttrs systems (
+        system:
         let
-          minimal = import ./pkgs/minimal-bootstrap.nix { inherit pkgs fPkgs; };
-          finixExports = lib.optionalAttrs hasFPkgs {
-            finix-sbase = fPkgs.sbase;
-            finix-ubase = fPkgs.ubase;
-            finix-samurai = fPkgs.samurai;
-            finix-qbe = fPkgs.qbe;
-            finix-cproc = fPkgs.cproc;
+          fp = mkFPkgs system;
+          minimal = import ./pkgs/minimal-bootstrap.nix {
+            inherit system;
+            fPkgs = fp;
           };
         in
         {
           minimal-probe = minimal.staticProbe;
           musl-tcc-probe = minimal.muslTccProbe;
+          finix-sbase = fp.sbase;
+          finix-ubase = fp.ubase;
+          finix-samurai = fp.samurai;
+          finix-qbe = fp.qbe;
+          finix-cproc = fp.cproc;
         }
-        // finixExports
       );
 
-      devShells = forAllSystems (
-        pkgs:
+      devShells = lib.genAttrs systems (
+        system:
         let
+          fp = mkFPkgs system;
           minimal = import ./pkgs/minimal-bootstrap.nix {
-            inherit pkgs;
-            fPkgs = lib.optionalAttrs hasFPkgs fPkgs;
+            inherit system;
+            fPkgs = fp;
           };
         in
         {
-          default = import ./shell.nix { inherit pkgs fPkgs; };
+          default = import ./shell.nix {
+            inherit system;
+            fPkgs = fp;
+          };
           minimal = minimal.minimalShell;
         }
       );

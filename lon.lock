@@ -1,6 +1,16 @@
 {
   "version": "1",
   "sources": {
+    "f_pkgs": {
+      "type": "GitHub",
+      "fetchType": "tarball",
+      "owner": "81EPE28",
+      "repo": "F-pkgs",
+      "branch": "main",
+      "revision": "a7a1e334ed4e6e33b7bd968e6fef8426de175f06",
+      "url": "https://github.com/81EPE28/F-pkgs/archive/a7a1e334ed4e6e33b7bd968e6fef8426de175f06.tar.gz",
+      "hash": "sha256-YtPkpeC5yMJ3y/j7d612ei+0IjOxDsdFdBzyIHPdPXg="
+    },
     "nixpkgs": {
       "type": "GitHub",
       "fetchType": "tarball",
@@ -10,18 +20,6 @@
       "revision": "04906337b6d53e8bb0eaf0470ae9f070a4d4eb55",
       "url": "https://github.com/nixos/nixpkgs/archive/04906337b6d53e8bb0eaf0470ae9f070a4d4eb55.tar.gz",
       "hash": "sha256-lME2lHoDHAaSHP3/okgiVoJ0icVEvsQH8LeU3We7tcc="
-    },
-    "f_pkgs": {
-      "type": "GitHub",
-      "fetchType": "git",
-      "owner": "81EPE28",
-      "repo": "F-pkgs",
-      "branch": "main",
-      "revision": "33406537425ddbaf36783db53d8f46a20b4cfabe",
-      "url": "https://github.com/81EPE28/F-pkgs.git",
-      "hash": "sha256-gX/hboVeV0nGiN9Dq1J9oMYmfgcrjdzbrWMGyoCC4Tg=",
-      "submodules": false,
-      "lastModified": 1796097707
     }
   }
 }
