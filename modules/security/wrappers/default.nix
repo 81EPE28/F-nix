@@ -231,10 +231,10 @@ in
           inherit source;
         };
       in
-      {
+      lib.optionalAttrs (pkgs ? ubase) {
         # These are mount related wrappers that require the +s permission.
-        mount = mkSetuidRoot "${lib.getBin (pkgs.ubase or pkgs.util-linux)}/bin/mount";
-        umount = mkSetuidRoot "${lib.getBin (pkgs.ubase or pkgs.util-linux)}/bin/umount";
+        mount = mkSetuidRoot "${lib.getBin pkgs.ubase}/bin/mount";
+        umount = mkSetuidRoot "${lib.getBin pkgs.ubase}/bin/umount";
       };
 
     fileSystems."/run/wrappers" = {
