@@ -73,7 +73,7 @@ in
     users.users.root = {
       uid = 0;
       group = "root";
-      shell = pkgs.bashInteractive;
+      shell = config.programs.sh.package;
       home = "/root";
       createHome = true;
     };

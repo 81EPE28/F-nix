@@ -158,10 +158,10 @@ in
                 type = with lib.types; nullOr (either shellPackage (passwdEntry path));
                 default = pkgs.shadow;
                 defaultText = lib.literalExpression "pkgs.shadow";
-                example = lib.literalExpression "pkgs.bashInteractive";
+                example = lib.literalExpression "pkgs.shInteractive";
                 description = ''
                   The path to the user's shell. Can use shell derivations,
-                  like `pkgs.bashInteractive`. Don't
+                  like `pkgs.shInteractive`. Don't
                   forget to enable your shell in
                   `programs` if necessary,
                   like `programs.zsh.enable = true;`.
@@ -190,8 +190,8 @@ in
 
     users.defaultUserShell = lib.mkOption {
       type = with lib.types; either shellPackage (passwdEntry path);
-      default = pkgs.bashInteractive;
-      defaultText = lib.literalExpression "pkgs.bashInteractive";
+      default = config.programs.sh.package;
+      defaultText = lib.literalExpression "config.programs.sh.package";
       example = lib.literalExpression "pkgs.zsh";
       description = ''
         The default shell assigned to user accounts created with
