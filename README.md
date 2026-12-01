@@ -12,10 +12,10 @@
 
 ## Core Goal & Vision
 
-**Goal:** Minimal, decoupled NixOS-derived system modules (`x86_64-linux` first) with zero default bloat and no hardcoded assumptions.
+**Goal:** Minimal, decoupled NixOS-derived system modules (`x86_64-linux` first) with zero default bloat, no hardcoded assumptions, and no modules evaluated by default so the system stays lightweight, unopinionated, and profile-driven.
 
 ### Key Pillars
-- **Opt-in only:** Pull nothing by default (no forced `docs/`, `fonts/`, or NixOS compat bloat); see [SUCKS.md](./SUCKS.md).
+- **Opt-in only:** Pull nothing by default (no forced `docs/`, `fonts/`, or NixOS compat bloat) and evaluate no modules by default so users configure primarily via profiles; see [SUCKS.md](./SUCKS.md).
 - **Polyrepo & less code:** Keep standalone packages/helpers in `F-pkgs` and system/init decoupling in `F-nix`.
 - **POSIX shell focus:** Avoid hardcoding `bash`; target `dash` first for fast builds.
 - **Target focus:** `x86_64-linux` first; expand to other architectures and devices later.
