@@ -18,7 +18,7 @@ Once we decouple finix from nixos assumptions and opinionated frameworks we can 
 
 ### Key Pillars
 - **Only what you need:** Decoupling non-POSIX shell syntax, coreutils (`ubase`, `busybox`, `uutils`), and standard daemons.
-- **Shell Agnosticism:** Running lightweight alternatives (`ash`, `kmsh`) instead of GNU sh.
+- **Shell Agnosticism:** Running lightweight alternatives (`ash`, `kmsh`) instead of bloated shells.
 - **Multi-Platform:** Scaling cleanly across PCs, embedded boards, routers, and mobile devices.
 - **Alternative Engines:** Exploring non-Turing-complete config languages and module system optimizations.
 - **Cure Cancer* Exploring a cure for cancer
