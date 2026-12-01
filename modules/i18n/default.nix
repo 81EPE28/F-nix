@@ -8,14 +8,7 @@
   options.i18n = {
     glibcLocales = lib.mkOption {
       type = lib.types.nullOr lib.types.path;
-      default =
-        if pkgs.glibcLocales != null then
-          pkgs.glibcLocales.override {
-            allLocales = lib.any (x: x == "all") config.i18n.supportedLocales;
-            locales = config.i18n.supportedLocales;
-          }
-        else
-          null;
+      default = null;
       defaultText = lib.literalExpression ''
         pkgs.glibcLocales.override {
           allLocales = lib.any (x: x == "all") config.i18n.supportedLocales;
