@@ -26,14 +26,14 @@ Live reality-check log tracking verified derivation counts, built artifacts, and
 - [x] Created `pkgs/minimal-bootstrap.nix` and wired `minimal-probe`, `musl-tcc-probe`, and `devShells.minimal` in `flake.nix`.
 - [x] Built and ran `musl-tcc-probe` (`finix-musl-tcc-ok`, `726` `.drv`s, confirmed no dynamic section via `readelf -d`).
 - [x] Pinned `lon.nix` + `lon.lock` in `~/Documents/F-pkgs` so `nix flake show /home/EPE/Documents/F-pkgs` evaluates purely.
-- [x] Replaced `[[ ... ]]` shisms in `modules/boot/default.nix` and `modules/finit/switch-to-configuration.sh`.
+- [x] Replaced non-POSIX shell tests in `modules/boot/default.nix` and `modules/finit/switch-to-configuration.sh`.
 - [x] Dropped autotools-based `dash` from `F-pkgs/default.nix` (`d5e90f9`) and verified static builds of `sbase`, `ubase`, `samurai`, `qbe`, and `cproc` with no dynamic ELF section.
 - [x] Gated setuid `mount`/`umount` wrappers in `modules/security/wrappers/default.nix` (`5dad5c0`) on `pkgs ? ubase` without `pkgs.util-linux` fallback.
 - [x] Wired `F-pkgs` (`LON_OVERRIDE_f_pkgs` + `/home/omen/Documents/F-pkgs`), `overlays.finix-pkgs`, and `finix-*` package outputs into `flake.nix` and `pkgs/minimal-bootstrap.nix` (`5736759`).
 
 ## Active & Upcoming Tasks
 
-- [ ] **Find and remove all software that sucks (`SUCKS.md` / `rocks-and-sucks.md`):** Audit `F-nix` (`modules/`, `overlays/`, `pkgs/`) and `F-pkgs` (`pkgs/`, `default.nix`) to locate and purge `gnumake`, `sh`, `glibc`, `gcc`/`clang`, `cmake`/`meson`/`autotools`/`ninja`, `GNU coreutils`/`util-linux`, `PAM`/`sudo`/`polkit`, `udev`/`mdevd` (`skalibs`), `ncurses`/`readline`/`libedit`/`glib`/`GMP`/`OpenSSL`, and `D-Bus`.
+- [ ] **Find and remove all software that sucks (`SUCKS.md` / `rocks-and-sucks.md`):** Audit `F-nix` (`modules/`, `overlays/`, `pkgs/`) and `F-pkgs` (`pkgs/`, `default.nix`) to locate and purge `gnumake`, non-POSIX shells, `glibc`, `gcc`/`clang`, `cmake`/`meson`/`autotools`/`ninja`, `GNU coreutils`/`util-linux`, `PAM`/`sudo`/`polkit`, `udev`/`mdevd` (`skalibs`), `ncurses`/`readline`/`libedit`/`glib`/`GMP`/`OpenSSL`, and `D-Bus`.
 - [ ] **Add standalone packages to `F-pkgs` (`qbe`, `cproc`, `sbase`, `ubase`, `oksh`, `samurai`, `sdhcp`):** Keep each derivation small and self-contained in `~/Documents/F-pkgs/pkgs/`.
 - [ ] **Wire `F-pkgs` into `F-nix` (`lon.nix` now, `nixtamal` later):** Consume `F-pkgs` packages in `F-nix` without adding bloat to `F-nix`.
 - [ ] **Static suckless / `oasislinux` desktop layer:** Add minimal windowing/terminal/device tools once static base utilities are verified.
