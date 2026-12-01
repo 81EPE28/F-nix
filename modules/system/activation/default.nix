@@ -143,7 +143,7 @@ in
     ];
 
     system.activation.path = map lib.getBin [
-      pkgs.coreutils
+      config.programs.sbase.package
       pkgs.getent
       pkgs.shadow
       pkgs.nettools # needed for hostname
@@ -154,11 +154,7 @@ in
         name = "finix-system";
         preferLocalBuild = true;
         allowSubstitutes = false;
-        buildCommand =
-          let
-            inherit (pkgs.buildPackages) coreutils;
-          in
-          ''
+        buildCommand = ''
             mkdir -p $out $out/bin
 
             echo -n "finix" > $out/nixos-version
@@ -167,9 +163,9 @@ in
 
             substituteInPlace $out/activate --subst-var-by systemConfig $out
 
-            ${coreutils}/bin/ln -sr ${config.boot.init} $out/init
-            ${coreutils}/bin/ln -s ${config.environment.path} $out/sw
-            ${coreutils}/bin/ln -s ${config.system.build.inhibitSwitch} $out/switch-inhibitors
+            ln -sr ${config.boot.init} $out/init
+            ln -s ${config.environment.path} $out/sw
+            ln -s ${config.system.build.inhibitSwitch} $out/switch-inhibitors
 
             mkdir $out/specialisation
 
@@ -178,14 +174,14 @@ in
             ) config.specialisation}
           ''
           + lib.optionalString config.boot.kernel.enable ''
-            ${coreutils}/bin/ln -s ${config.boot.kernelPackages.kernel}/${
+            ln -s ${config.boot.kernelPackages.kernel}/${
               config.boot.kernelPackages.kernel.target or pkgs.stdenv.hostPlatform.linux-kernel.target
             } $out/kernel
-            ${coreutils}/bin/ln -s ${config.system.modulesTree} $out/kernel-modules
-            ${coreutils}/bin/ln -s ${config.hardware.firmware}/lib/firmware $out/firmware
+            ln -s ${config.system.modulesTree} $out/kernel-modules
+            ln -s ${config.hardware.firmware}/lib/firmware $out/firmware
           ''
           + lib.optionalString config.boot.initrd.enable ''
-            ${coreutils}/bin/ln -s ${config.boot.initrd.package}/initrd $out/initrd
+            ln -s ${config.boot.initrd.package}/initrd $out/initrd
           ''
           + ''
             cp ${../../finit/switch-to-configuration.sh} $out/bin/switch-to-configuration
@@ -195,7 +191,6 @@ in
               --subst-var-by distroId finix \
               --subst-var-by finit ${config.finit.package} \
               --subst-var-by logger ${config.programs.sh.package} \
-              --subst-var-by coreutils ${pkgs.coreutils} \
               --subst-var-by installHook ${config.providers.bootloader.installHook} \
               --subst-var-by inhibitCheck ${config.system.build.checkSwitchInhibitors}
           ''

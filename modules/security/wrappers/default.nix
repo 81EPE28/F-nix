@@ -233,8 +233,8 @@ in
       in
       {
         # These are mount related wrappers that require the +s permission.
-        mount = mkSetuidRoot "${lib.getBin pkgs.util-linux}/bin/mount";
-        umount = mkSetuidRoot "${lib.getBin pkgs.util-linux}/bin/umount";
+        mount = mkSetuidRoot "${lib.getBin (pkgs.ubase or pkgs.util-linux)}/bin/mount";
+        umount = mkSetuidRoot "${lib.getBin (pkgs.ubase or pkgs.util-linux)}/bin/umount";
       };
 
     fileSystems."/run/wrappers" = {
@@ -252,7 +252,7 @@ in
       runlevel = "S12345";
       log = { };
       command = wrappersScript;
-      path = [ pkgs.coreutils ];
+      path = [ config.programs.sbase.package ];
     };
   };
 }

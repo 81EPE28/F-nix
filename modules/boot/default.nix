@@ -26,23 +26,30 @@
     finit.tasks.remount-nix-store = {
       description = "remount the nix store in read only mode";
       runlevel = "S";
-      command = pkgs.writeShellApplication {
+      command = pkgs.writeTextFile {
         name = "remount-nix-store.sh";
-        runtimeInputs = [
-          pkgs.coreutils
-          pkgs.util-linux
-        ];
+        executable = true;
         text = ''
-          #!${pkgs.runtimeShell}
+          #!${lib.getExe config.programs.sh.package}
+          export PATH="${lib.makeBinPath ([ config.programs.sbase.package ] ++ lib.optional (pkgs ? ubase) pkgs.ubase)}:/bin:/sbin"
 
           # Make /nix/store a read-only bind mount to enforce immutability of
-          # the Nix store.  Note that we can't use "chown root:nixbld" here
+          # the Nix store. Note that we can't use "chown root:nixbld" here
           # because users/groups might not exist yet.
-          # Silence chown/chmod to fail gracefully on a readonly filesystem
-          # like squashfs.
-          chown -f 0:30000 /nix/store
-          chmod -f 1775 /nix/store
-          if ! [ "$(findmnt --noheadings --output OPTIONS /nix/store)" =~ ro(,|$) ]; then
+          chown 0:30000 /nix/store 2>/dev/null || true
+          chmod 1775 /nix/store 2>/dev/null || true
+
+          is_ro=0
+          while read -r _ mp _ opts _ _; do
+            if [ "$mp" = "/nix/store" ]; then
+              case ",$opts," in
+                *,ro,*) is_ro=1 ;;
+                *) is_ro=0 ;;
+              esac
+            fi
+          done < /proc/mounts
+
+          if [ "$is_ro" -eq 0 ]; then
             mount --bind /nix/store /nix/store
             mount -o remount,ro,bind /nix/store
           fi

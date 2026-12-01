@@ -13,7 +13,6 @@ installHook="@installHook@"
 inhibitCheck="@inhibitCheck@"
 finit="@finit@"
 logger="@logger@"
-coreutils="@coreutils@"
 
 action="${1-}"
 

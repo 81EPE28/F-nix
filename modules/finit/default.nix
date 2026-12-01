@@ -39,7 +39,7 @@ in
 
     # TODO: decide a reasonable default here... user can override if needed
     finit.path = [
-      pkgs.coreutils
+      config.programs.sbase.package
       cfg.package
 
       # for finit log rotation
