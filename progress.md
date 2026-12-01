@@ -47,3 +47,19 @@ Live reality-check log tracking verified derivation counts, built artifacts, and
 - `2026-11-30`: Fixed `tinycc-musl` + `minimal-bootstrap.musl` wiring, built and ran `musl-tcc-probe` (`finix-musl-tcc-ok`, `726` `.drv`s, no dynamic section), and updated `F-pkgs` + `progress.md`.
 - `2026-11-30` (evening): Dropped `dash` in `F-pkgs` (`d5e90f9`), verified static ELFs for `sbase` (5.2 MiB), `ubase` (2.7 MiB), `samurai` (150.8 KiB), `qbe` (417.6 KiB), and `cproc` (274.7 KiB), removed `pkgs.util-linux` fallback in `modules/security/wrappers/default.nix` (`5dad5c0`), and wired `F-pkgs` + `overlays.finix-pkgs` into `flake.nix` (`5736759`).
 - `2026-11-30` (late): Removed `nixfmt-tree` from `flake.nix` and `nixfmt`/`statix` from `shell.nix` (`4b6f28d`); dropped `glibc` `/etc/rpc` derivation in `modules/networking/default.nix` (`3f9199b`), `glibc`/`info` hint in `modules/environment/default.nix`, and `policycoreutils` comment in `modules/finit/tmpfiles.nix`; documented `rust` critique and CS/Wikipedia references in `SUCKS.md` and `rocks-and-sucks.md`.
+
+## Current Bootstrap Reality Check Progress (2026-11-30)
+
+- **Current `devShells.x86_64-linux.default` closure**: `726` `.drv`s (`shell.nix` uses `pkgs.mkShellNoCC { packages = [ ]; }`).
+- **Bootstrap counts in closure**: `stage0` (`6`), `mes-0` (`3`), `tinycc` (`61`), `gcc-16.2.0` (`8`), `glibc-2.44` (`4`), `python3` (`1`), `perl-5` (`2`), `bison-3` (`4`), `gnumake` (`7`).
+
+### Numbered Causal Chains (Tracing Back to the "Original Sin")
+
+1. **[1] Original Sin — `pkgs.mkShellNoCC` (`nix-shell.drv`)**: `shell.nix` invokes `pkgs.mkShellNoCC` with empty `packages = [ ]`, anchoring the shell derivation to Nixpkgs `stdenv` shell infrastructure rather than a raw `builtins.derivation` or `F-pkgs` environment.
+2. **[2] `stdenv-linux-no-cc` -> `glibc-2.44` & `python3-minimal`**: `stdenvNoCC` pulls `glibc-2.44-57.drv` (`4` `glibc-2.44` `.drv`s) and `python3-minimal-3.14.10.drv` (`1` `.drv`) through Nixpkgs hook/environment dependencies.
+3. **[3] `stage0` (`6`) -> `mes-0` (`3`) -> `tinycc` (`61`) -> `gcc-16.2.0` (`8`)**: Full bootstrap provenance and compiler/libc derivations (`tinycc` `61`, `gcc-16.2.0` `8`, `stage0` `6`, `mes-0` `3`) sit in the derivation graph.
+4. **[4] `gnumake` (`7`), `bison-3` (`4`), `perl-5` (`2`)**: Legacy build/parser/scripting derivations (`7`, `4`, `2` `.drv`s respectively) remain in the 726-`.drv` closure until replaced by `builtins.derivation` and `81EPE28/F-pkgs` (`samurai`, `byacc`, `cproc`, `qbe`, `sbase`, `ubase`).
+
+### Follow-Up Rule for Every Next Step
+
+- Re-run the `.#devShells.x86_64-linux.default.drvPath` closure count and pattern counts (`stage0`, `mes-0`, `tinycc`, `gcc-16.2.0`, `glibc-2.44`, `python3`, `perl-5`, `bison-3`, `gnumake`) after each change and update chains `[1]`–`[4]` here.
