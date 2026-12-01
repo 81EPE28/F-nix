@@ -26,6 +26,7 @@
         lib.optionalAttrs hasFPkgs {
           inherit (fPkgs) bootMusl;
           inherit (fPkgs) cproc;
+          inherit (fPkgs) dash;
           inherit (fPkgs) qbe;
           inherit (fPkgs) samurai;
           inherit (fPkgs) sbase;
@@ -93,7 +94,7 @@
           };
         in
         {
-          default = import ./shell.nix { inherit pkgs; };
+          default = import ./shell.nix { inherit pkgs fPkgs; };
           minimal = minimal.minimalShell;
         }
       );

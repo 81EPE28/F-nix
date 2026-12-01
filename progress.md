@@ -53,6 +53,7 @@ Live reality-check log tracking verified derivation counts, built artifacts, and
 - **Phase 1 `builtins.derivation` shell test (`shell.nix` with `pkgs.runtimeShell`)**: Closure dropped from `726` to `548` `.drv`s, but `pkgs.runtimeShell` still pulls `33` `bash*` `.drv`s via `bash-5.3p20` -> `bootstrap-stage4-gcc-wrapper-16.2.0` -> `glibc-2.44-57` -> `gettext-1.0` -> `bash-5.3p20`.
 - **Rules**: Opt-in only (zero default bloat); polyrepo separation (`F-nix` vs. `F-pkgs`); decoupling; never hardcode.
 - **Starting focus (not a rule)**: Start with `x86_64-linux` and `dash` first, then expand over time.
+- **Phase 2 `fPkgs.dash` builder swap (`shell.nix` + `flake.nix` + `lon.lock`)**: Replaced `pkgs.runtimeShell` builder with `fPkgs.dash` (`dash-0.5.13.5.drv`, static `musl` binary from `F-pkgs`) and wired `f_pkgs` in `lon.lock`. Direct references of `finix-shell.drv` are now strictly `dash-0.5.13.5.drv` and `sbase-0-unstable-2025-09-19.drv` (`1,286` transitive `.drv`s; remaining `bash*` derivations come from `mkTccPkg` / `stdenvNoCC` / `tinycc-musl` bootstrap).
 - **Current `devShells.x86_64-linux.default` closure**: `726` `.drv`s (`shell.nix` uses `pkgs.mkShellNoCC { packages = [ ]; }`).
 - **Bootstrap counts in closure**: `stage0` (`6`), `mes-0` (`3`), `tinycc` (`61`), `gcc-16.2.0` (`8`), `glibc-2.44` (`4`), `python3` (`1`), `perl-5` (`2`), `bison-3` (`4`), `gnumake` (`7`).
 

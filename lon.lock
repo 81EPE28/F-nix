@@ -10,6 +10,18 @@
       "revision": "04906337b6d53e8bb0eaf0470ae9f070a4d4eb55",
       "url": "https://github.com/nixos/nixpkgs/archive/04906337b6d53e8bb0eaf0470ae9f070a4d4eb55.tar.gz",
       "hash": "sha256-lME2lHoDHAaSHP3/okgiVoJ0icVEvsQH8LeU3We7tcc="
+    },
+    "f_pkgs": {
+      "type": "GitHub",
+      "fetchType": "git",
+      "owner": "81EPE28",
+      "repo": "F-pkgs",
+      "branch": "main",
+      "revision": "322b8d9eb295e758e07cc5a23f124e5ab3bbb2f0",
+      "url": "https://github.com/81EPE28/F-pkgs.git",
+      "hash": "sha256-Rxh1Rq5NVGX4n6OnPotbAXmttpQHtzJXAOa9uEqel9Q=",
+      "submodules": false,
+      "lastModified": 0
     }
   }
 }
