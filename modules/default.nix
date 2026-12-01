@@ -58,8 +58,6 @@ in
 
       ./finit
 
-      ./fonts
-
       ./hardware
 
       ./i18n
@@ -94,8 +92,6 @@ in
 
       ./system/activation/switchable-system.nix
 
-      ./system/nixos-compat.nix
-
       ./time
 
       ./users
@@ -111,3 +107,8 @@ in
 // programModules
 
 // serviceModules
+
+{
+  fonts = ./fonts;
+  nixos-compat = ./system/nixos-compat.nix;
+}

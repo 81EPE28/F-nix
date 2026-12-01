@@ -7,7 +7,7 @@
   options = {
     environment.systemPackages = lib.mkOption {
       type = with lib.types; listOf package;
-      default = { };
+      default = [ ];
     };
 
     environment.pathsToLink = lib.mkOption {
@@ -30,33 +30,10 @@
   };
 
   config = {
-    environment.systemPackages = with pkgs; [
-      acl
-      attr
-      getent
-      getconf
-      less
-      libcap
-      su
-      time
-      which
-
-    ];
-
     environment.pathsToLink = [
       "/bin"
-      "/etc/xdg"
-      "/etc/gtk-2.0"
-      "/etc/gtk-3.0"
-      # NOTE: We need `/lib' to be among `pathsToLink' for NSS modules to work.
-      "/lib" # FIXME: remove and update debug-info.nix
+      "/lib"
       "/sbin"
-
-      # TODO: trim this list down?
-      "/share/themes"
-      "/share/vulkan"
-      "/share/thumbnailers"
-      "/share/wayland-sessions"
     ];
 
     environment.path = pkgs.buildEnv {
@@ -66,16 +43,8 @@
 
       ignoreCollisions = true;
 
-      # !!! Hacky, should modularise.
-      # outputs TODO: note that the tools will often not be linked by default
       postBuild = ''
-        # Remove wrapped binaries, they shouldn't be accessible via PATH.
-        find $out/bin -maxdepth 1 -name ".*-wrapped" -type l -delete
-
-        if [ -x $out/bin/glib-compile-schemas -a -w $out/share/glib-2.0/schemas ]; then
-            $out/bin/glib-compile-schemas $out/share/glib-2.0/schemas
-        fi
-
+        find "$out/bin" -maxdepth 1 -name ".*-wrapped" -type l -delete 2>/dev/null || true
         ${config.environment.extraSetup}
       '';
     };
