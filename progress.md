@@ -67,3 +67,10 @@ Live reality-check log tracking verified derivation counts, built artifacts, and
 ### Follow-Up Rule for Every Next Step
 
 - Re-run the `.#devShells.x86_64-linux.default.drvPath` closure count and pattern counts (`stage0`, `mes-0`, `tinycc`, `gcc-16.2.0`, `glibc-2.44`, `python3`, `perl-5`, `bison-3`, `gnumake`) after each change and update chains `[1]`–`[4]` here.
+
+## Updated `finix-shell.drv` Closure Snapshot (2026-11-30)
+
+- **Target**: `.#devShells.x86_64-linux.default.drvPath` (`/nix/store/6migp3ilksgwajzys7cbjg7gd24wvvvf-finix-shell.drv`)
+- **Total closure `.drv` count**: `1286`
+- **Pattern counts**: `stage0` (`1`), `mes-0` (`3`), `tinycc` (`61`), `gcc-16.2.0` (`6`), `glibc-2.44` (`5`), `python3` (`59`), `perl-5` (`6`), `bison-3` (`6`), `gnumake` (`7`)
+- **Filtered closure referrers**: Both `python3-minimal-3.14.10.drv` and `glibc-2.44.tar.xz.drv` appear inside `finix-shell.drv` via `stdenv-linux-no-cc.drv` / `stdenv-linux.drv` (and `bootstrap-stage0`..`4` / `xgcc` stages for `glibc-2.44.tar.xz.drv`), propagating into `dash-0.5.13.5.drv` and `sbase-0-unstable-2025-09-19.drv` build `.drv` inputs.
