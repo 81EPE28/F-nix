@@ -9,11 +9,13 @@ References:
 
 - **Editors**: `vi`, `vim`, `neovim`, `emacs`, `nano` — bloated feature sets, modal/plugin complexity, or heavy runtimes (`emacs` Lisp environment) compared to focused editors (`ed`, `neatvi`, `sam`, `acme`).
 - **Shells & Scripting**: non-POSIX shells (`zsh`, `csh`) — non-POSIX extensions, non-POSIX shell tests, and heavy runtime baggage compared to POSIX `sh` (`mrsh`).
-- **Toolchain & Core/System Utils**: `gcc`, `glibc`, `llvm`, `rustc`, `python3`, `cmake`, `meson`, `autotools`, GNU `coreutils`, `findutils`, `diffutils`, `sed`, `grep`, `gawk`, `bison` — large closures, `glibc` NSS/locale bloat, and heavy build/runtime chains compared to `musl`, `tinycc` (`tinycc-musl`), `qbe`, `cproc`, `sbase`, `ubase`, `samurai`, and `byacc`.
+- **Toolchain & Core/System Utils**: `gcc`, `glibc`, `llvm`, `rust`, `rustc`, `python3`, `cmake`, `meson`, `autotools`, GNU `coreutils`, `findutils`, `diffutils`, `sed`, `grep`, `gawk`, `bison` — large closures, `glibc` NSS/locale bloat, and heavy build/runtime chains compared to `musl`, `tinycc` (`tinycc-musl`), `qbe`, `cproc`, `sbase`, `ubase`, `samurai`, and `byacc`.
 - **Init, Device, Network & Desktop Bloat**: `systemd`, `sysvinit`, `udev`, `NetworkManager`, `dhclient`, `dhcpcd`, heavy `D-Bus` stacks, `ncurses` (where plain stdio suffices), and bloated desktop/browser stacks — monolithic coupling instead of `finit`, `sinit`, `mdevd`, `sdhcp`, `openresolv`, `dwm`, `st`, `dmenu`, `quark`, and `darkhttpd`.
 - **Harmful Software & Architecture Patterns (`cat-v`)**: Excessive locales, XML/YAML configuration bloat, security theater, and non-orthogonal monolithic daemons.
 
 ## Software I'm Skeptical About (Use Only If Forced)
+
+- **`rust`**: If you want to argue about safety, Rust is crushed by functional languages (Haskell, OCaml, F*, ReasonML, Scala, Elm) and especially dependent type systems (Idris, Lean4, Coq, Isabelle); if you want to argue performance, SIMD and tight loops are better in C, and bespoke data structures cannot be modeled cleanly with regions or low-level linked lists or arenas.
 
 - **`oksh` / `mksh`**: Carries legacy KornShell interactive `emacs.c`/`vi.c` line-editing modes and `curses` hooks; unnecessary when pure POSIX `/bin/sh` (`mrsh`) suffices.
 - **`util-linux` (even minimal)**: Acceptable only for gaps `ubase` does not cover.
