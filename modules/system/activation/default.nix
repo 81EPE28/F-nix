@@ -70,6 +70,13 @@ in
       '';
     };
 
+    shell = lib.mkOption {
+      type = lib.types.str;
+      default = "${pkgs.runtimeShell}";
+      defaultText = lib.literalExpression "pkgs.runtimeShell";
+      description = "Shell interpreter path used by the generated activation script.";
+    };
+
     out = lib.mkOption {
       type = lib.types.path;
       description = "the actual script to run on activation....";
@@ -87,9 +94,10 @@ in
             text = ''
               #### Activation script snippet ${a}:
               _localstatus=0
-              ${v.text}
+              ${v.text} || _localstatus=$?
 
-              if (( _localstatus > 0 )); then
+              if [ "$_localstatus" -gt 0 ]; then
+                _status=1
                 printf "Activation script snippet '%s' failed (%s)\n" "${a}" "$_localstatus"
               fi
             '';
@@ -97,7 +105,7 @@ in
         ) config.system.activation.scripts;
       in
       pkgs.writeScript "activate" ''
-        #!${pkgs.runtimeShell}
+        #!${config.system.activation.shell}
 
         systemConfig='@systemConfig@'
 
@@ -107,8 +115,6 @@ in
         done
 
         _status=0
-        trap "_status=1 _localstatus=\$?" ERR
-
         # Ensure a consistent umask.
         umask 0022
 
