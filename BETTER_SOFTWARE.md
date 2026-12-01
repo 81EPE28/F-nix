@@ -1,4 +1,4 @@
-# Good Software URLs
+# Better Software
 
 ## Reference & Base Distro Inspiration
 
@@ -45,3 +45,15 @@
 - `quark`: https://git.suckless.org/quark
 - `darkhttpd`: https://unix4lyfe.org/darkhttpd/
 - `NetSurf`: https://source.netsurf-browser.org/
+
+## Input Pinning
+
+- `nixtamal` (docs & releases): https://nixtamal.toast.al/
+- `nixtamal` (Darcs repo): https://darcs.toastal.in.th/nixtamal/stable
+- `nixtamal` (Darcs mirror): https://smeder.ee/~toastal/nixtamal.darcs
+
+## Input Pinning
+
+- `nixtamal` (docs & releases): https://nixtamal.toast.al/
+- `nixtamal` (Darcs repo): https://darcs.toastal.in.th/nixtamal/stable
+- `nixtamal` (Darcs mirror): https://smeder.ee/~toastal/nixtamal.darcs

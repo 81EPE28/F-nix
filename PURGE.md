@@ -91,3 +91,11 @@
 - Boost
 - UML
 - `systemd`
+
+## Pinning & Toolchains
+
+- INSTEAD OF `lon`, `npins`, `tacks`, or Rust-bloated toolchains -> USE THIS: `nixtamal` (OCaml—memory-safe without Rust borrow-checker or toolchain bloat)
+
+## Pinning & Toolchains
+
+- INSTEAD OF `lon`, `npins`, `tacks`, or Rust-bloated toolchains -> USE THIS: `nixtamal` (OCaml—memory-safe without Rust borrow-checker or toolchain bloat)
