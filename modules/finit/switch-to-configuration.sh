@@ -33,8 +33,20 @@ EOF
 esac
 
 # Verify this is a NixOS / Finix installation
-if [ ! -f /etc/NIXOS ] && [ -z "$(grep -E "^ID=\"?$distroId\"?" /etc/os-release 2>/dev/null || true)" ]; then
-  echo "This is not a NixOS installation!" >&2
+os_id=""
+if [ -r /etc/os-release ]; then
+  while IFS= read -r line; do
+    case "$line" in
+      ID=*)
+        os_id="${line#ID=}"
+        os_id="${os_id#\"}"
+        os_id="${os_id%\"}"
+        ;;
+    esac
+  done < /etc/os-release
+fi
+if [ ! -f /etc/NIXOS ] && [ "$os_id" != "$distroId" ]; then
+  echo "This is not a Finix/NixOS installation!" >&2
   exit 1
 fi
 
@@ -55,7 +67,7 @@ fi
 
 # sync filesystem
 if [ "${NIXOS_NO_SYNC-}" != "1" ]; then
-  "$coreutils/bin/sync" -f /nix/store || true
+  sync || true
 fi
 
 if [ "$action" = "boot" ]; then

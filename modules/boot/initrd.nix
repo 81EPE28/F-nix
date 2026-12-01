@@ -1,5 +1,4 @@
-{
-  config,
+{  config,
   options,
   pkgs,
   lib,
@@ -164,14 +163,10 @@ in
     boot.initrd.path = [
       pkgs.busybox
 
-      # needed for at least luks on gardendevd, if not more...
-      pkgs.util-linux
 
       # defer to kmod for modprobe binary
       (lib.hiPrio pkgs.kmod)
 
-      # busybox's own `mount` applet doesn't understand `X-mount.mkdir` and other util-linux specific options used below
-      (lib.hiPrio pkgs.util-linux.mount)
     ]
     ++ fsPackages;
 
