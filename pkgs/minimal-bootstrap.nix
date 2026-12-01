@@ -1,17 +1,28 @@
 {
-  pkgs ? import (import ../lon.nix).nixpkgs { system = "x86_64-linux"; },
-  fPkgs ? { },
-  system ? builtins.currentSystem,
-  builderBin ? "/bin/sh",
+  pkgs ? null,
+  fPkgs ? null,
+  system ? "x86_64-linux",
+  builderBin ? null,
 }:
 let
-  tinyccCompiler = fPkgs.tccCompiler or pkgs.minimal-bootstrap.tinycc-musl.compiler;
-  tinyccLibs = fPkgs.tccLibs or pkgs.minimal-bootstrap.tinycc-musl.libs;
-  bootMusl = fPkgs.bootMusl or pkgs.minimal-bootstrap.musl;
+  sources = import ../lon.nix;
+  resolvedFPkgs =
+    if fPkgs != null then
+      fPkgs
+    else
+      import sources.f_pkgs { inherit pkgs system; };
+  tinyccCompiler = resolvedFPkgs.tccCompiler;
+  tinyccLibs = resolvedFPkgs.tccLibs;
+  bootMusl = resolvedFPkgs.bootMusl;
+  shBin =
+    if builderBin != null then
+      builderBin
+    else
+      "${resolvedFPkgs.dash}/bin/dash";
   mkProbe = name: outPath:
     builtins.derivation {
       inherit name system;
-      builder = builderBin;
+      builder = shBin;
       args = [
         "-c"
         ''
@@ -25,7 +36,12 @@ let
 in
 {
   inherit tinyccCompiler tinyccLibs bootMusl;
+  dash = resolvedFPkgs.dash;
   staticProbe = mkProbe "finix-minimal-probe" "$out/bin/probe";
   muslTccProbe = mkProbe "finix-musl-tcc-probe" "$out/bin/probe";
-  minimalShell = import ../shell.nix { inherit fPkgs system builderBin; };
+  minimalShell = import ../shell.nix {
+    inherit pkgs system;
+    fPkgs = resolvedFPkgs;
+    builderBin = shBin;
+  };
 }

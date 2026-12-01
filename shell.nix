@@ -1,15 +1,21 @@
 {
   pkgs ? null,
   fPkgs ? null,
-  system ? builtins.currentSystem,
-  builderBin ? "/bin/sh",
+  system ? "x86_64-linux",
+  builderBin ? null,
 }:
 let
-  shBin =
-    if fPkgs != null && fPkgs ? dash then
-      "${fPkgs.dash}/bin/dash"
+  sources = import ./lon.nix;
+  resolvedFPkgs =
+    if fPkgs != null then
+      fPkgs
     else
-      "${builderBin}";
+      import sources.f_pkgs { inherit pkgs system; };
+  shBin =
+    if builderBin != null then
+      builderBin
+    else
+      "${resolvedFPkgs.dash}/bin/dash";
 in
 builtins.derivation {
   name = "finix-shell";
