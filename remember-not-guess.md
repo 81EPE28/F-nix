@@ -12,7 +12,7 @@ Single source of truth for what has already been built, pinned, and verified acr
 - **Reusable Static Builder Helper (`~/Documents/F-pkgs/pkgs/mk-tcc-pkg.nix`)**:
   - Takes `{ stdenvNoCC, gnumake, tinyccCompiler, tinyccLibs, bootMusl }` and returns `{ pname, version, src, extraMakeFlags ? [ ] } -> derivation`.
   - Wraps `tcc` in `$TMPDIR/bin/tcc-static` (`exec "${tinyccCompiler}/bin/tcc" -static -B"${tinyccLibs}/lib" -I"${bootMusl}/include" -L"${bootMusl}/lib" "$@"`) and passes `CC`, `LD`, `AR="${tinyccCompiler}/bin/tcc -ar"`, `RANLIB=true`, `LDFLAGS="-static ..."`.
-  - **Rule**: Prefer existing `pkgs.pkgsStatic.<pkg>` recipes (like `pkgs.pkgsStatic.dash`) when available in `nixpkgs` instead of hand-rolling custom `./configure` wrappers.
+  - **Rule**: Prefer existing `pkgs.pkgsStatic.<pkg>` recipes (like `pkgs.pkgsStatic.POSIX sh`) when available in `nixpkgs` instead of hand-rolling custom `./configure` wrappers.
   - **Rule**: Never use `pkgs.pkgsMusl` to compile packages in `F-pkgs` (it triggers a 242-`.drv` cross-build of `python3`/`tzdata`/`tcl`). Use `mkTccPkg` for standalone C/Makefile tools not in `pkgsStatic`.
   - **Rule**: Always `git add` new `.nix` files in `~/Documents/F-pkgs` before `nix build`, and match imported function arguments in `default.nix`.
 
@@ -20,7 +20,7 @@ Single source of truth for what has already been built, pinned, and verified acr
 
 | Attribute | Source / Recipe | Revision / Pin | Hash | Verification |
 | :--- | :--- | :--- | :--- | :--- |
-| `F-pkgs#dash` | `pkgs.pkgsStatic.dash` (`lon.nix`) | `pkgsStatic.dash` | via `lon.lock` | Built; `readelf -d ./result/bin/dash`: no dynamic section; ran `echo dash-static-ok` |
+| `F-pkgs#POSIX sh` | `pkgs.pkgsStatic.POSIX sh` (`lon.nix`) | `pkgsStatic.POSIX sh` | via `lon.lock` | Built; `readelf -d ./result/bin/POSIX sh`: no dynamic section; ran `echo POSIX sh-static-ok` |
 | `F-pkgs#sbase` | `git://git.suckless.org/sbase` | `055cc1ae1b3a13c3d8f25af0a4a3316590efcd48` | `sha256-brL6NL3xv0ZrAO9hWJRr1wQy6//UzwoF0Hxreqzar50=` | Built & ran `./result/bin/ls`; `readelf -d`: no dynamic section |
 | `F-pkgs#ubase` | `git://git.suckless.org/ubase` | `e8249b40858651f60f9f7d6a5a68567c32a99c58` | `sha256-/XwDmhIBjISUyS1hBMcfBe5i4ISKj6sJTGb4lYfJqO0=` | Built; `readelf -d ./result/bin/dmesg`: no dynamic section |
 | `F-pkgs#qbe` | `git://c9x.me/qbe.git` | `HEAD` | `sha256-o3yvzGoGZR81kJOMN76Gh8CS4L8mSQx2VzMWqgfVhS4=` | Source pinned & built via `mkTccPkg` |

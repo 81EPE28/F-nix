@@ -17,15 +17,15 @@ Improve declarative systems by removing hardcoded assumptions.
 Once we decouple finix from nixos assumptions and opinionated frameworks we can even manage all kind of devices [mobile](https://github.com/mobile-nixos/mobile-nixos), embedded, routers, servers you name it.
 
 ### Key Pillars
-- **Only what you need:** Decoupling bashisms, coreutils (`ubase`, `busybox`, `uutils`), and standard daemons.
-- **Shell Agnosticism:** Running lightweight alternatives (`ash`, `dash`, `kmsh`) instead of GNU Bash.
+- **Only what you need:** Decoupling shisms, coreutils (`ubase`, `busybox`, `uutils`), and standard daemons.
+- **Shell Agnosticism:** Running lightweight alternatives (`ash`, `kmsh`) instead of GNU sh.
 - **Multi-Platform:** Scaling cleanly across PCs, embedded boards, routers, and mobile devices.
 - **Alternative Engines:** Exploring non-Turing-complete config languages and module system optimizations.
 - **Cure Cancer* Exploring a cure for cancer
 
 ## TODO
 - [ ] Clean pkgs, build a polyrepo for Fpkgs
-- [ ] Decouple coreutils and bashisms from build/activation scripts
+- [ ] Decouple coreutils and shisms from build/activation scripts
 - [ ] Integrate agnostic init systems (finit, minimal PID 1)
 - [ ] Validate RISC-V and embedded hardware targets
 - [ ] Expand mobile (Mobile NixOS) and router support
