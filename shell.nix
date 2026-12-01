@@ -1,6 +1,7 @@
 {
   pkgs ? import (import ./lon.nix).nixpkgs { },
   fPkgs ? null,
+  system ? builtins.currentSystem,
 }:
 let
   shBin =
@@ -16,7 +17,7 @@ let
 in
 builtins.derivation {
   name = "finix-shell";
-  system = pkgs.stdenv.hostPlatform.system;
+  inherit system;
   builder = shBin;
   args = [
     "-c"
