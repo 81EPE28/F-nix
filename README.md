@@ -24,7 +24,7 @@ Once we decouple finix from nixos assumptions and opinionated frameworks we can 
 - **Cure Cancer* Exploring a cure for cancer
 
 ## TODO
-- [x] Clean pkgs, build a polyrepo for Fpkgs (`~/Documents/F-pkgs`)
+- [x] Clean pkgs, build a polyrepo for Fpkgs (`81EPE28/F-pkgs`)
 - [ ] Decouple coreutils and non-POSIX shell syntax from build/activation scripts
 - [ ] Integrate agnostic init systems (finit, minimal PID 1)
 - [ ] Validate RISC-V and embedded hardware targets
