@@ -15,7 +15,7 @@
           sources.f_pkgs
         else
           builtins.fetchGit {
-            url = "https://github.com/81EPE28/F-pkgs.git";
+            url = "https://github.com/F-pkgs.git";
             ref = "main";
             rev = "d5e90f90275fe629ab29e26616aa86ea563143c2";
           };

@@ -16,13 +16,13 @@
 
 ### Key Pillars
 - **Opt-in only:** Pull nothing by default (no forced `docs/`, `fonts/`, or NixOS compat bloat); see [SUCKS.md](./SUCKS.md).
-- **Polyrepo & less code:** Keep standalone packages/helpers in `81EPE28/F-pkgs` and system/init decoupling in `81EPE28/F-nix`.
+- **Polyrepo & less code:** Keep standalone packages/helpers in `F-pkgs` and system/init decoupling in `F-nix`.
 - **POSIX shell focus:** Avoid hardcoding `bash`; target `dash` first for fast builds.
 - **Target focus:** `x86_64-linux` first; expand to other architectures and devices later.
 
 ## TODO
-- [x] Clean pkgs, build a polyrepo for Fpkgs (`81EPE28/F-pkgs`)
-- [ ] Remove `pkgs.runtimeShell` (`bash`) and `stdenvNoCC` coupling via `81EPE28/F-pkgs` (`dash` first)
+- [x] Clean pkgs, build a polyrepo for Fpkgs (`F-pkgs`)
+- [ ] Remove `pkgs.runtimeShell` (`bash`) and `stdenvNoCC` coupling via `F-pkgs` (`dash` first)
 - [ ] Drop/decouple unused NixOS/font/doc/compat bloat
 - [ ] Integrate minimal init/service modules (`finit`, `sinit`, `sdhcp`)
 - [ ] Future: multi-arch (`aarch64-linux`, RISC-V), mobile, routers, and non-Turing-complete config exploration

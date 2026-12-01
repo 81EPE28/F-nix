@@ -1,22 +1,22 @@
 # Remember — Verified Artifacts & Reusable Components (Do Not Guess)
 
-Single source of truth for what has already been built, pinned, and verified across `81EPE28/F-nix` and `81EPE28/F-pkgs`. Reuse these exact paths, revisions, hashes, and helpers instead of re-deriving or guessing.
+Single source of truth for what has already been built, pinned, and verified across `F-nix` and `F-pkgs`. Reuse these exact paths, revisions, hashes, and helpers instead of re-deriving or guessing.
 
-## 1. Verified Static Toolchains & Helpers (`81EPE28/F-pkgs`)
+## 1. Verified Static Toolchains & Helpers (`F-pkgs`)
 
 - **Pinned Nixpkgs**: `import (import ./lon.nix).nixpkgs { system = "x86_64-linux"; }` (`lon.nix` + `lon.lock` committed in `F-pkgs`).
 - **Compiler & Libc (Zero `gcc`/`xgcc`/`glibc`)**:
   - `tccCompiler = pkgs.minimal-bootstrap.tinycc-musl.compiler;` (`tinycc-musl-unstable-2025-12-03-compiler`)
   - `tccLibs = pkgs.minimal-bootstrap.tinycc-musl.libs;` (`tinycc-musl-unstable-2025-12-03-libs`)
   - `bootMusl = pkgs.minimal-bootstrap.musl;` (`musl-1.2.6`, 283 `.drv`s, no `xgcc-16.2.0`)
-- **Reusable Static Builder Helper (`81EPE28/F-pkgs/pkgs/mk-tcc-pkg.nix`)**:
+- **Reusable Static Builder Helper (`F-pkgs/pkgs/mk-tcc-pkg.nix`)**:
   - Takes `{ stdenvNoCC, gnumake, tinyccCompiler, tinyccLibs, bootMusl }` and returns `{ pname, version, src, extraMakeFlags ? [ ] } -> derivation`.
   - Wraps `tcc` in `$TMPDIR/bin/tcc-static` (`exec "${tinyccCompiler}/bin/tcc" -static -B"${tinyccLibs}/lib" -I"${bootMusl}/include" -L"${bootMusl}/lib" "$@"`) and passes `CC`, `LD`, `AR="${tinyccCompiler}/bin/tcc -ar"`, `RANLIB=true`, `LDFLAGS="-static ..."`.
-  - **Rule**: Prefer `mkTccPkg` in `81EPE28/F-pkgs/pkgs/` for standalone C/Makefile tools; use `pkgs.pkgsStatic.<pkg>` only when an upstream recipe avoids heavy closures.
+  - **Rule**: Prefer `mkTccPkg` in `F-pkgs/pkgs/` for standalone C/Makefile tools; use `pkgs.pkgsStatic.<pkg>` only when an upstream recipe avoids heavy closures.
   - **Rule**: Never use `pkgs.pkgsMusl` to compile packages in `F-pkgs` (it triggers a 242-`.drv` cross-build of `python3`/`tzdata`/`tcl`). Use `mkTccPkg` for standalone C/Makefile tools not in `pkgsStatic`.
-  - **Rule**: Always `git add` new `.nix` files in `81EPE28/F-pkgs` before `nix build`, and match imported function arguments in `default.nix`.
+  - **Rule**: Always `git add` new `.nix` files in `F-pkgs` before `nix build`, and match imported function arguments in `default.nix`.
 
-## 2. Built & Verified Static Packages (`81EPE28/F-pkgs`)
+## 2. Built & Verified Static Packages (`F-pkgs`)
 
 | Attribute | Source / Recipe | Revision / Pin | Hash | Verification |
 | :--- | :--- | :--- | :--- | :--- |
@@ -26,7 +26,7 @@ Single source of truth for what has already been built, pinned, and verified acr
 | `F-pkgs#cproc` | `https://git.sr.ht/~mcf/cproc` | `d1c53ddf73d7c3f05e3a3e2c7a49506a2e0425a8` | `sha256-u9zlMI0NOLUXCXtEWw/c8gOgqeH6yAq+ZIqIoywPitU=` | Built & verified; `readelf -d ./result/bin/cproc`: no dynamic section |
 | `F-pkgs#samurai` | `https://github.com/michaelforney/samurai.git` (`pkgs/samurai.nix` @ `eb87e7e2af5184df6679014a597bf922579a9b99`) | `b37524dbb762adfd140e5c306fc4b1aa258971bf` | `sha256-dBRshHereMM1s63zsWZPFATXCDXV5VG5eq4hoQayMLY=` | Built via `mkTccPkg`; `readelf -d ./result-1/bin/samu`: no dynamic section |
 
-## 3. Verified Probes & Modules (`81EPE28/F-nix`)
+## 3. Verified Probes & Modules (`F-nix`)
 
 - **Repo Boundary Rule (`F-nix` vs. `F-pkgs`)**: Keep `F-nix` free of hardcoded package/toolchain shell wrappers; put standalone packages and minimal shell helpers in `F-pkgs`.
 - **Shell & Module Cleanup (`F-nix`)**: `nixfmt-tree` removed from `flake.nix` and `nixfmt`/`statix` removed from `shell.nix` (`4b6f28d`); `glibc` `/etc/rpc` removed in `modules/networking/default.nix` (`3f9199b`); `glibc`/`info` hint and `policycoreutils` note cleaned in `modules/environment/default.nix` and `modules/finit/tmpfiles.nix`.

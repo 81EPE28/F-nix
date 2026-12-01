@@ -25,17 +25,17 @@ Live reality-check log tracking verified derivation counts, built artifacts, and
 - [x] Audited `.#devShells.x86_64-linux.default` closure (`1,689` total `.drv`s, `165` early `stage0`/`mes`/`tinycc` bootstrap `.drv`s).
 - [x] Created `pkgs/minimal-bootstrap.nix` and wired `minimal-probe`, `musl-tcc-probe`, and `devShells.minimal` in `flake.nix`.
 - [x] Built and ran `musl-tcc-probe` (`finix-musl-tcc-ok`, `726` `.drv`s, confirmed no dynamic section via `readelf -d`).
-- [x] Pinned `lon.nix` + `lon.lock` in `81EPE28/F-pkgs` so `nix flake show https://github.com/81EPE28/F-pkgs` evaluates purely.
+- [x] Pinned `lon.nix` + `lon.lock` in `F-pkgs` so `nix flake show https://github.com/F-pkgs` evaluates purely.
 - [x] Replaced non-POSIX shell tests in `modules/boot/default.nix` and `modules/finit/switch-to-configuration.sh`.
 - [x] Dropped autotools-based `dash` from `F-pkgs/default.nix` (`d5e90f9`) and verified static builds of `sbase`, `ubase`, `samurai`, `qbe`, and `cproc` with no dynamic ELF section.
 - [x] Gated setuid `mount`/`umount` wrappers in `modules/security/wrappers/default.nix` (`5dad5c0`) on `pkgs ? ubase` without `pkgs.util-linux` fallback.
-- [x] Wired `F-pkgs` (`LON_OVERRIDE_f_pkgs` + `https://github.com/81EPE28/F-pkgs`), `overlays.finix-pkgs`, and `finix-*` package outputs into `flake.nix` and `pkgs/minimal-bootstrap.nix` (`5736759`).
+- [x] Wired `F-pkgs` (`LON_OVERRIDE_f_pkgs` + `https://github.com/F-pkgs`), `overlays.finix-pkgs`, and `finix-*` package outputs into `flake.nix` and `pkgs/minimal-bootstrap.nix` (`5736759`).
 
 ## Active & Upcoming Tasks
 
 - [ ] **Find and remove all software that sucks (`SUCKS.md` / `rocks-and-sucks.md`):** Audit `F-nix` (`modules/`, `overlays/`, `pkgs/`) and `F-pkgs` (`pkgs/`, `default.nix`) to locate and purge `gnumake`, non-POSIX shells, `glibc`, `gcc`/`clang`, `cmake`/`meson`/`autotools`/`ninja`, `GNU coreutils`/`util-linux`, `PAM`/`sudo`/`polkit`, `udev`/`mdevd` (`skalibs`), `ncurses`/`readline`/`libedit`/`glib`/`GMP`/`OpenSSL`, and `D-Bus`.
-- [x] **Add core static packages to `F-pkgs` (`qbe`, `cproc`, `sbase`, `ubase`, `samurai`):** Built and verified with zero dynamic ELF sections in `81EPE28/F-pkgs/pkgs/`.
-- [ ] **Add remaining standalone packages to `F-pkgs` (`mrsh`, `sdhcp`, `smdev`, `nldev`, `sinit`):** Keep each derivation small and self-contained in `81EPE28/F-pkgs/pkgs/`.
+- [x] **Add core static packages to `F-pkgs` (`qbe`, `cproc`, `sbase`, `ubase`, `samurai`):** Built and verified with zero dynamic ELF sections in `F-pkgs/pkgs/`.
+- [ ] **Add remaining standalone packages to `F-pkgs` (`mrsh`, `sdhcp`, `smdev`, `nldev`, `sinit`):** Keep each derivation small and self-contained in `F-pkgs/pkgs/`.
 - [ ] **Wire `F-pkgs` into `F-nix` (`lon.nix` now, `nixtamal` later):** Consume `F-pkgs` packages in `F-nix` without adding bloat to `F-nix`.
 - [ ] **Static suckless / `oasislinux` desktop layer:** Add minimal windowing/terminal/device tools once static base utilities are verified.
 - [ ] **Package `sinit` and other minimal tools (`proc`, etc.) in `F-pkgs`:** Defer until core bloat/sucks cleanup is done; keep `finit` as the active init for now.
@@ -51,7 +51,7 @@ Live reality-check log tracking verified derivation counts, built artifacts, and
 ## Current Bootstrap Reality Check Progress (2026-11-30)
 
 - **Phase 1 `builtins.derivation` shell test (`shell.nix` with `pkgs.runtimeShell`)**: Closure dropped from `726` to `548` `.drv`s, but `pkgs.runtimeShell` still pulls `33` `bash*` `.drv`s via `bash-5.3p20` -> `bootstrap-stage4-gcc-wrapper-16.2.0` -> `glibc-2.44-57` -> `gettext-1.0` -> `bash-5.3p20`.
-- **Rules**: Opt-in only (zero default bloat); polyrepo separation (`81EPE28/F-nix` vs. `81EPE28/F-pkgs`); decoupling; never hardcode.
+- **Rules**: Opt-in only (zero default bloat); polyrepo separation (`F-nix` vs. `F-pkgs`); decoupling; never hardcode.
 - **Starting focus (not a rule)**: Start with `x86_64-linux` and `dash` first, then expand over time.
 - **Current `devShells.x86_64-linux.default` closure**: `726` `.drv`s (`shell.nix` uses `pkgs.mkShellNoCC { packages = [ ]; }`).
 - **Bootstrap counts in closure**: `stage0` (`6`), `mes-0` (`3`), `tinycc` (`61`), `gcc-16.2.0` (`8`), `glibc-2.44` (`4`), `python3` (`1`), `perl-5` (`2`), `bison-3` (`4`), `gnumake` (`7`).
@@ -61,7 +61,7 @@ Live reality-check log tracking verified derivation counts, built artifacts, and
 1. **[1] Original Sin — `pkgs.mkShellNoCC` (`nix-shell.drv`)**: `shell.nix` invokes `pkgs.mkShellNoCC` with empty `packages = [ ]`, anchoring the shell derivation to Nixpkgs `stdenv` shell infrastructure rather than a raw `builtins.derivation` or `F-pkgs` environment.
 2. **[2] `stdenv-linux-no-cc` -> `glibc-2.44` & `python3-minimal`**: `stdenvNoCC` pulls `glibc-2.44-57.drv` (`4` `glibc-2.44` `.drv`s) and `python3-minimal-3.14.10.drv` (`1` `.drv`) through Nixpkgs hook/environment dependencies.
 3. **[3] `stage0` (`6`) -> `mes-0` (`3`) -> `tinycc` (`61`) -> `gcc-16.2.0` (`8`)**: Full bootstrap provenance and compiler/libc derivations (`tinycc` `61`, `gcc-16.2.0` `8`, `stage0` `6`, `mes-0` `3`) sit in the derivation graph.
-4. **[4] `gnumake` (`7`), `bison-3` (`4`), `perl-5` (`2`)**: Legacy build/parser/scripting derivations (`7`, `4`, `2` `.drv`s respectively) remain in the 726-`.drv` closure until replaced by `builtins.derivation` and `81EPE28/F-pkgs` (`samurai`, `byacc`, `cproc`, `qbe`, `sbase`, `ubase`).
+4. **[4] `gnumake` (`7`), `bison-3` (`4`), `perl-5` (`2`)**: Legacy build/parser/scripting derivations (`7`, `4`, `2` `.drv`s respectively) remain in the 726-`.drv` closure until replaced by `builtins.derivation` and `F-pkgs` (`samurai`, `byacc`, `cproc`, `qbe`, `sbase`, `ubase`).
 
 ### Follow-Up Rule for Every Next Step
 
