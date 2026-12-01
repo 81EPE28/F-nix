@@ -8,20 +8,19 @@
       lib = import (sources.nixpkgs + "/lib");
 
       envFPkgs = builtins.getEnv "LON_OVERRIDE_f_pkgs";
-      defaultFPkgs = /home/omen/Documents/F-pkgs;
-      hasFPkgs =
-        if envFPkgs != "" then
-          builtins.pathExists (
-            if builtins.substring 0 1 envFPkgs == "/" then envFPkgs else "/${envFPkgs}"
-          )
-        else
-          builtins.pathExists defaultFPkgs;
-      fPkgsDir =
+      fPkgsSrc =
         if envFPkgs != "" then
           (if builtins.substring 0 1 envFPkgs == "/" then /. + envFPkgs else /. + builtins.getEnv "PWD" + "/${envFPkgs}")
+        else if sources ? f_pkgs then
+          sources.f_pkgs
         else
-          defaultFPkgs;
-      fPkgs = lib.optionalAttrs hasFPkgs (import fPkgsDir { });
+          builtins.fetchGit {
+            url = "https://github.com/81EPE28/F-pkgs.git";
+            ref = "main";
+            rev = "d5e90f90275fe629ab29e26616aa86ea563143c2";
+          };
+      hasFPkgs = true;
+      fPkgs = import fPkgsSrc { };
 
       finixPkgsOverlay = final: prev:
         lib.optionalAttrs hasFPkgs {

@@ -25,11 +25,11 @@ Live reality-check log tracking verified derivation counts, built artifacts, and
 - [x] Audited `.#devShells.x86_64-linux.default` closure (`1,689` total `.drv`s, `165` early `stage0`/`mes`/`tinycc` bootstrap `.drv`s).
 - [x] Created `pkgs/minimal-bootstrap.nix` and wired `minimal-probe`, `musl-tcc-probe`, and `devShells.minimal` in `flake.nix`.
 - [x] Built and ran `musl-tcc-probe` (`finix-musl-tcc-ok`, `726` `.drv`s, confirmed no dynamic section via `readelf -d`).
-- [x] Pinned `lon.nix` + `lon.lock` in `~/Documents/F-pkgs` so `nix flake show /home/omen/Documents/F-pkgs` evaluates purely.
+- [x] Pinned `lon.nix` + `lon.lock` in `~/Documents/F-pkgs` so `nix flake show https://github.com/81EPE28/F-pkgs` evaluates purely.
 - [x] Replaced non-POSIX shell tests in `modules/boot/default.nix` and `modules/finit/switch-to-configuration.sh`.
 - [x] Dropped autotools-based `dash` from `F-pkgs/default.nix` (`d5e90f9`) and verified static builds of `sbase`, `ubase`, `samurai`, `qbe`, and `cproc` with no dynamic ELF section.
 - [x] Gated setuid `mount`/`umount` wrappers in `modules/security/wrappers/default.nix` (`5dad5c0`) on `pkgs ? ubase` without `pkgs.util-linux` fallback.
-- [x] Wired `F-pkgs` (`LON_OVERRIDE_f_pkgs` + `/home/omen/Documents/F-pkgs`), `overlays.finix-pkgs`, and `finix-*` package outputs into `flake.nix` and `pkgs/minimal-bootstrap.nix` (`5736759`).
+- [x] Wired `F-pkgs` (`LON_OVERRIDE_f_pkgs` + `https://github.com/81EPE28/F-pkgs`), `overlays.finix-pkgs`, and `finix-*` package outputs into `flake.nix` and `pkgs/minimal-bootstrap.nix` (`5736759`).
 
 ## Active & Upcoming Tasks
 
