@@ -5,10 +5,10 @@
   libite,
   libuev,
   kmod,
-  util-linux,
+  ubase ? null,
   unixtools,
 
-  # extraPackages can supply fsck.* helpers like e2fsprogs, dosfstools, etc ...
+  # extraPackages can supply fsck.* and mount/swap helpers
   extraPackages ? [ ],
 }:
 let
@@ -17,9 +17,8 @@ let
     [
       kmod
       unixtools.fsck
-      util-linux.mount
-      util-linux.swap
     ]
+    ++ lib.optional (ubase != null) ubase
     ++ extraPackages
   );
 in
