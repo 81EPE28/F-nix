@@ -43,10 +43,6 @@ in
       };
     })
 
-    (lib.mkIf cfg.sysklogd.enable {
-      services.sysklogd.enable = true;
-    })
-
     (lib.mkIf cfg.getty.enable {
       services.getty.enable = true;
     })
