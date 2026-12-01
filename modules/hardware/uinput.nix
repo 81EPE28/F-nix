@@ -72,9 +72,7 @@ in
 
     boot.kernelModules = [ "uinput" ];
 
-      -SUBSYSTEM=misc;uinput root:${cfg.group} 0660
 
-    '';
 
     users.groups = lib.optionalAttrs (cfg.group == "uinput") {
 
