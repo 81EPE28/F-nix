@@ -21,6 +21,17 @@ let
   checkAssertWarn = lib.asserts.checkAssertWarn config.assertions config.warnings;
 in
 {
+  options.system.build = lib.mkOption {
+    internal = true;
+    default = { };
+    type = lib.types.submodule {
+      freeformType = lib.types.lazyAttrsOf lib.types.anything;
+    };
+    description = ''
+      Internal build artifacts and helpers attached to the system configuration.
+    '';
+  };
+
   options.system.topLevel = lib.mkOption {
     type = lib.types.path;
     description = "top-level system derivation";
