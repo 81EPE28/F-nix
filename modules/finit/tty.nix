@@ -97,7 +97,7 @@ in
       type = lib.types.nullOr program;
       default = null;
       description = ''
-        Specify an external `getty`, like `agetty` or the BusyBox `getty`.
+        Specify an external `getty`, such as `ubase` `getty`.
       '';
     };
 

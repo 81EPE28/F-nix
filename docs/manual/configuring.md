@@ -313,7 +313,7 @@ This service is not imported by default. To import and enable it, add the follow
 You may also switch your preferred getty implementation using `services.getty.package`, like so:
 
 ```nix
-services.getty.package = pkgs.util-linux // { mainProgram = "agetty"; };
+services.getty.package = pkgs.ubase // { mainProgram = "getty"; };
 ```
 
 ### Localisation
