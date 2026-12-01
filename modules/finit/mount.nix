@@ -5,8 +5,6 @@
   ...
 }:
 let
-  cfg = config.boot.initrd;
-
   isBind = fs: lib.elem "bind" fs.options;
   isZfs = fs: fs.fsType == "zfs";
   isSpecial =
@@ -19,39 +17,22 @@ let
       "devtmpfs"
       "devpts"
     ];
-  isPseudo =
-    fs:
-    lib.elem fs.fsType [
-      "luks"
-      "lvm"
-    ];
-
+  isPseudo = fs: lib.elem fs.fsType [ "luks" "lvm" ];
   needsWaitDev =
-    fs:
-    !(isBind fs) && !(isSpecial fs) && !(isZfs fs) && fs.device != null && lib.hasPrefix "/" fs.device;
-
+    fs: !(isBind fs) && !(isSpecial fs) && !(isZfs fs) && fs.device != null && lib.hasPrefix "/" fs.device;
   poolOf = fs: lib.head (lib.splitString "/" fs.device);
-
-  # "/nix" precedes "/nix/store" but not "/nixos"; "/" precedes everything
   pathIsPrefix = a: b: a == b || a == "/" || lib.hasPrefix (a + "/") b;
-
   mountable = lib.filter (fs: fs.neededForBoot && !(isPseudo fs)) (lib.attrValues config.fileSystems);
-
-  # a bind mount's source must be mounted before the bind itself
   parentPaths = fs: fs.depends ++ lib.optional (isBind fs) fs.device;
-
   parentConditions =
     fs:
     let
       isParent =
         p:
         p.mountPoint != fs.mountPoint
-        && (
-          pathIsPrefix p.mountPoint fs.mountPoint || lib.any (pathIsPrefix p.mountPoint) (parentPaths fs)
-        );
+        && (pathIsPrefix p.mountPoint fs.mountPoint || lib.any (pathIsPrefix p.mountPoint) (parentPaths fs));
     in
     map (p: "task/mount-${utils.escapePath p.mountPoint}/success") (lib.filter isParent mountable);
-
   readinessConditions =
     fs:
     if isZfs fs then
@@ -60,12 +41,7 @@ let
       [ "task/wait-dev-${utils.escapePath fs.mountPoint}/success" ]
     else
       [ ];
-
-  deviceConditions =
-    [ ];
-
   names = map (fs: utils.escapePath fs.mountPoint) mountable;
-
   waitDevs = lib.filter (fs: needsWaitDev fs && (fs.neededForBoot || isPseudo fs)) (
     lib.attrValues config.fileSystems
   );
@@ -77,20 +53,15 @@ in
       (lib.genAttrs' waitDevs (
         fs:
         lib.nameValuePair "wait-dev-${waitDevName fs}" {
-          conditions = deviceConditions;
           script = ''
-            # 90s total timeout, polled every 0.1s (busybox sleep supports fractional)
-            tries=900
             i=0
-            while [ "$i" -lt "$tries" ]; do
+            while [ "$i" -lt 90 ]; do
               if [ -e "${fs.device}" ]; then
                 exit 0
               fi
               i=$((i + 1))
-              sleep 0.1
+              sleep 1
             done
-
-            printf 'finix-wait-dev: %s did not appear after 90s\n' "${fs.device}" >&2
             exit 1
           '';
         }
@@ -99,26 +70,25 @@ in
         fs:
         lib.nameValuePair "mount-${utils.escapePath fs.mountPoint}" {
           conditions = readinessConditions fs ++ parentConditions fs;
-          command =
+          script =
             let
               targetRoot = "/sysroot";
-              opts = lib.concatStringsSep "," (fs.options ++ [ "X-mount.mkdir" ]);
+              opts = lib.concatStringsSep "," fs.options;
+              optArg = if opts != "" then "-o ${opts}" else "";
             in
             if isBind fs then
-              "mount -o ${opts} ${targetRoot}${fs.device} ${targetRoot}${fs.mountPoint}"
+              ''
+                mkdir -p "${targetRoot}${fs.mountPoint}"
+                mount --bind ${optArg} "${targetRoot}${fs.device}" "${targetRoot}${fs.mountPoint}"
+              ''
             else
-              "mount -t ${fs.fsType} -o ${opts} ${fs.device} ${targetRoot}${fs.mountPoint}";
+              ''
+                mkdir -p "${targetRoot}${fs.mountPoint}"
+                mount -t ${fs.fsType} ${optArg} "${fs.device}" "${targetRoot}${fs.mountPoint}"
+              '';
         }
       ))
-      (lib.mkIf (cfg.fileSystemImportCommands != "") {
-        fs-import = {
-          conditions = deviceConditions;
-          tty = "@console";
-          script = cfg.fileSystemImportCommands;
-        };
-      })
     ];
-
     assertions = [
       {
         assertion = lib.length names == lib.length (lib.unique names);

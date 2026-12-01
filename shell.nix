@@ -1,19 +1,14 @@
 {
-  pkgs ? import (import ./lon.nix).nixpkgs { },
   fPkgs ? null,
   system ? builtins.currentSystem,
+  builderBin ? "/bin/sh",
 }:
 let
   shBin =
     if fPkgs != null && fPkgs ? dash then
       "${fPkgs.dash}/bin/dash"
     else
-      pkgs.runtimeShell;
-  sbaseBin =
-    if fPkgs != null && fPkgs ? sbase then
-      "${fPkgs.sbase}/bin"
-    else
-      "";
+      "${builderBin}";
 in
 builtins.derivation {
   name = "finix-shell";
@@ -21,9 +16,6 @@ builtins.derivation {
   builder = shBin;
   args = [
     "-c"
-    ''
-      ${if sbaseBin != "" then "PATH=\"${sbaseBin}:\$PATH\"" else ""}
-      mkdir -p "$out"
-    ''
+    "mkdir -p \"$out\""
   ];
 }
