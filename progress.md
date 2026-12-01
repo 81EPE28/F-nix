@@ -88,3 +88,10 @@ Live reality-check log tracking verified derivation counts, built artifacts, and
 - **Total closure `.drv` count**: `284` (`-1002` vs `1286`-`.drv` `finix-shell.drv` baseline)
 - **Pattern counts**: `stage0` (`1`), `mes-0` (`3`), `tinycc` (`44`), `gcc-16.2.0` (`0`), `glibc-2.44` (`0`), `python3` (`0`), `perl-5` (`0`), `bison-3` (`0`), `gnumake` (`3`)
 - **Takeaway**: Confirms `glibc-2.44`, `python3`, `gcc-16.2.0`, `perl-5`, and `bison-3` drop to `0` when bypassing `stdenvNoCC` and `stdenvNoCC`-built `fPkgs` inputs (`dash`/`sbase`).
+
+## `dash-0.5.13.5-raw` (`builtins.toFile` + `env`) Closure Snapshot (2026-11-30)
+
+- **Derivation**: `/nix/store/2p1z8vnshkx4wvj7sn3gj54jamw0v9lk-dash-0.5.13.5-raw.drv` (`builtins.derivation` using `tinycc-musl` + `bootMusl` + `minimal-bootstrap.bash` + `pkgs` build tools)
+- **Total closure `.drv` count**: `808` (`-478` vs `1286`-`.drv` `finix-shell.drv` baseline; `+524` vs `284`-`.drv` `tcc-musl-leaf-probe.drv`)
+- **Pattern counts**: `stage0` (`1`), `mes-0` (`3`), `tinycc` (`61`), `gcc-16.2.0` (`6`), `glibc-2.44` (`4`), `python3` (`1`), `perl-5` (`6`), `bison-3` (`4`), `gnumake` (`8`)
+- **Takeaway**: Bypassing `stdenvNoCC` / `fPkgs.dash` drops `python3` from `59` to `1` and `glibc-2.44` from `5` to `4`, while `pkgs.*` tools in `TOOL_PATH` still account for the remaining `gcc-16.2.0` (`6`) and `glibc-2.44` (`4`) requisites.
