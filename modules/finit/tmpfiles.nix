@@ -81,7 +81,6 @@ in
       };
     };
 
-    # needed for finit tmpfiles Z implementation: pkgs.policycoreutils
-    # TODO: make this an optional dependency, fixup Z behaviour in general
+    # TODO: make Z relabeling optional and fix up Z behaviour in general
   };
 }

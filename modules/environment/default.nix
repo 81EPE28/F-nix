@@ -16,9 +16,7 @@ in
     environment.etc."nsswitch.conf".text = ''
       # /etc/nsswitch.conf
       #
-      # Example configuration of GNU Name Service Switch functionality.
-      # If you have the `glibc-doc-reference' and `info' packages installed, try:
-      # `info libc "Name Service Switch"' for information about this file.
+      # Name Service Switch lookup order configuration.
 
       passwd:         files
       group:          files
