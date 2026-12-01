@@ -12,7 +12,7 @@ Single source of truth for what has already been built, pinned, and verified acr
 - **Reusable Static Builder Helper (`~/Documents/F-pkgs/pkgs/mk-tcc-pkg.nix`)**:
   - Takes `{ stdenvNoCC, gnumake, tinyccCompiler, tinyccLibs, bootMusl }` and returns `{ pname, version, src, extraMakeFlags ? [ ] } -> derivation`.
   - Wraps `tcc` in `$TMPDIR/bin/tcc-static` (`exec "${tinyccCompiler}/bin/tcc" -static -B"${tinyccLibs}/lib" -I"${bootMusl}/include" -L"${bootMusl}/lib" "$@"`) and passes `CC`, `LD`, `AR="${tinyccCompiler}/bin/tcc -ar"`, `RANLIB=true`, `LDFLAGS="-static ..."`.
-  - **Rule**: Prefer existing `pkgs.pkgsStatic.<pkg>` recipes (like `pkgs.pkgsStatic.POSIX sh`) when available in `nixpkgs` instead of hand-rolling custom `./configure` wrappers.
+  - **Rule**: Prefer `mkTccPkg` in `~/Documents/F-pkgs/pkgs/` for standalone C/Makefile tools; use `pkgs.pkgsStatic.<pkg>` only when an upstream recipe avoids heavy closures.
   - **Rule**: Never use `pkgs.pkgsMusl` to compile packages in `F-pkgs` (it triggers a 242-`.drv` cross-build of `python3`/`tzdata`/`tcl`). Use `mkTccPkg` for standalone C/Makefile tools not in `pkgsStatic`.
   - **Rule**: Always `git add` new `.nix` files in `~/Documents/F-pkgs` before `nix build`, and match imported function arguments in `default.nix`.
 
@@ -20,7 +20,6 @@ Single source of truth for what has already been built, pinned, and verified acr
 
 | Attribute | Source / Recipe | Revision / Pin | Hash | Verification |
 | :--- | :--- | :--- | :--- | :--- |
-| `F-pkgs#POSIX sh` | `pkgs.pkgsStatic.POSIX sh` (`lon.nix`) | `pkgsStatic.POSIX sh` | via `lon.lock` | Built; `readelf -d ./result/bin/POSIX sh`: no dynamic section; ran `echo POSIX sh-static-ok` |
 | `F-pkgs#sbase` | `git://git.suckless.org/sbase` | `055cc1ae1b3a13c3d8f25af0a4a3316590efcd48` | `sha256-brL6NL3xv0ZrAO9hWJRr1wQy6//UzwoF0Hxreqzar50=` | Built & ran `./result/bin/ls`; `readelf -d`: no dynamic section |
 | `F-pkgs#ubase` | `git://git.suckless.org/ubase` | `e8249b40858651f60f9f7d6a5a68567c32a99c58` | `sha256-/XwDmhIBjISUyS1hBMcfBe5i4ISKj6sJTGb4lYfJqO0=` | Built; `readelf -d ./result/bin/dmesg`: no dynamic section |
 | `F-pkgs#qbe` | `git://c9x.me/qbe.git` | `HEAD` | `sha256-o3yvzGoGZR81kJOMN76Gh8CS4L8mSQx2VzMWqgfVhS4=` | Source pinned & built via `mkTccPkg` |
@@ -29,15 +28,15 @@ Single source of truth for what has already been built, pinned, and verified acr
 
 ## 3. Verified Probes & Modules (`~/Documents/F-nix` & `~/Documents/Fnixos`)
 
+- **Repo Boundary Rule (`F-nix` vs. `F-pkgs`)**: Keep `F-nix` free of hardcoded package/toolchain shell wrappers; put standalone packages and minimal shell helpers in `F-pkgs`.
 - **Shell & Module Cleanup (`F-nix`)**: `nixfmt-tree` removed from `flake.nix` and `nixfmt`/`statix` removed from `shell.nix` (`4b6f28d`); `glibc` `/etc/rpc` removed in `modules/networking/default.nix` (`3f9199b`); `glibc`/`info` hint and `policycoreutils` note cleaned in `modules/environment/default.nix` and `modules/finit/tmpfiles.nix`.
 - **`F-nix#musl-tcc-probe`** (`pkgs/minimal-bootstrap.nix`): Built & executed (`finix-musl-tcc-ok`, `726` `.drv`s, `readelf -d`: no dynamic section).
 - **POSIX Shell Cleanup (`F-nix`)**: non-POSIX shell tests already removed from `modules/boot/default.nix` and `modules/finit/switch-to-configuration.sh`.
 - **Existing Modules in `F-nix` / `Fnixos` (Do Not Recreate From Scratch)**:
   - `modules/programs/sbase/` (wired in `~/Documents/Fnixos/modules/programs/sbase/default.nix` to `fPkgs.sbase`)
   - `modules/programs/sdhcp/default.nix`
-  - `modules/programs/sh/default.nix` & `modules/programs/ash/default.nix`
+  - `modules/programs/sh/default.nix`
   - `modules/programs/openresolv/default.nix`
-  - `modules/services/mdevd/default.nix`
   - `modules/finit/` (`default.nix`, `initrd.nix`, `mount.nix`, `tty.nix`, `tmpfiles.nix`, `switch-to-configuration.sh`)
   - `overlays/decoupling-init.nix`
   - `pkgs/finix-setup/` (`default.nix`, `finix-setup.c`)
