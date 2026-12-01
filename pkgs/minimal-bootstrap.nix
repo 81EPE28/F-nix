@@ -19,7 +19,7 @@ let
     if builderBin != null then
       builderBin
     else
-      "${resolvedFPkgs.dash}/bin/dash";
+      "${resolvedFPkgs.mrsh}/bin/mrsh";
   probeSrc = builtins.toFile "probe.c" ''
     #include <unistd.h>
     int main(void) {
@@ -43,7 +43,7 @@ let
 in
 {
   inherit tinyccCompiler tinyccLibs bootMusl;
-  dash = resolvedFPkgs.dash;
+  dash = resolvedFPkgs.mrsh;
   staticProbe = mkProbe "finix-minimal-probe" "$out/bin/probe";
   muslTccProbe = mkProbe "finix-musl-tcc-probe" "$out/bin/probe";
   minimalShell = import ../shell.nix {

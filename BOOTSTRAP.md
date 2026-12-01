@@ -10,7 +10,7 @@
 | :--- | :--- | :--- |
 | `.#devShells.x86_64-linux.default` (`nixfmt` + `statix`) | 1,689 | Baseline |
 | `.#devShells.x86_64-linux.minimal` | 1,399 | Verified |
-| `.#devShells.x86_64-linux.default` (`fPkgs.dash` + `fPkgs.sbase`) | 1,286 | Superseded by `builtins.derivation` cutover |
+| `.#devShells.x86_64-linux.default` (`fPkgs.mrsh` + `fPkgs.sbase`) | 1,286 | Superseded by `builtins.derivation` cutover |
 | `F-pkgs` static ELF builds (`samurai`, `cproc`, `qbe`, `ubase`, `sbase`) | 1,283 | Verified (0 dynamic sections) |
 | `.#packages.x86_64-linux.musl-tcc-probe` | 726 | Verified (`finix-musl-tcc-ok`) |
 | `dash-0.5.13.5-builtins-fetch` (`builtins.derivation` + `builtins.fetchurl` + `tinycc-musl` + `bootMusl`) | 286 | Verified (`gcc-16.2.0`: 0, `glibc-2.44`: 0, `coreutils-static`: 0) |

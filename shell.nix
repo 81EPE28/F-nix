@@ -15,7 +15,7 @@ let
     if builderBin != null then
       builderBin
     else
-      "${resolvedFPkgs.dash}/bin/dash";
+      "${resolvedFPkgs.mrsh}/bin/mrsh";
 in
 builtins.derivation {
   name = "finix-shell";

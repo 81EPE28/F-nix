@@ -16,7 +16,7 @@ in
 
   options.programs.sh.package = lib.mkOption {
     type = lib.types.package;
-    default = pkgs.dash;
+    default = pkgs.mrsh;
     example = lib.literalExpression ''
       pkgs.busybox.overrideAttrs (o: {
         meta = o.meta // { mainProgram = "ash"; };
