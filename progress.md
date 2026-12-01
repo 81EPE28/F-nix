@@ -51,7 +51,8 @@ Live reality-check log tracking verified derivation counts, built artifacts, and
 ## Current Bootstrap Reality Check Progress (2026-11-30)
 
 - **Phase 1 `builtins.derivation` shell test (`shell.nix` with `pkgs.runtimeShell`)**: Closure dropped from `726` to `548` `.drv`s, but `pkgs.runtimeShell` still pulls `33` `bash*` `.drv`s via `bash-5.3p20` -> `bootstrap-stage4-gcc-wrapper-16.2.0` -> `glibc-2.44-57` -> `gettext-1.0` -> `bash-5.3p20`.
-- **Scope rule**: Focus on `x86_64-linux` and `dash` first (fastest build, no hardcoded `bash`), opt-in only, polyrepo split between `81EPE28/F-nix` and `81EPE28/F-pkgs`.
+- **Rules**: Opt-in only (zero default bloat); polyrepo separation (`81EPE28/F-nix` vs. `81EPE28/F-pkgs`); decoupling; never hardcode.
+- **Starting focus (not a rule)**: Start with `x86_64-linux` and `dash` first, then expand over time.
 - **Current `devShells.x86_64-linux.default` closure**: `726` `.drv`s (`shell.nix` uses `pkgs.mkShellNoCC { packages = [ ]; }`).
 - **Bootstrap counts in closure**: `stage0` (`6`), `mes-0` (`3`), `tinycc` (`61`), `gcc-16.2.0` (`8`), `glibc-2.44` (`4`), `python3` (`1`), `perl-5` (`2`), `bison-3` (`4`), `gnumake` (`7`).
 

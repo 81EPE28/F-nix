@@ -6,7 +6,10 @@ Prioritize decades of known computer science research and proven, useful softwar
 
 - **Static linking & small libc**: Prefer static binaries (`-static`) with `musl` (`bootMusl`), avoiding `glibc` NSS/locale/dynamic-linker bloat.
 - **Minimal C99/POSIX toolchains**: Build standalone C tools in `F-pkgs` via `mkTccPkg` (`tinycc-musl` + `bootMusl`), avoiding `gcc`, `clang`, `llvm`, `rust`, `python3`, `cmake`, `meson`, and `autotools`.
-- **Clean repo separation**: Keep standalone packages and minimal shell/build helpers in `F-pkgs`; keep `F-nix` focused on system modules, activation, and init decoupling.
+- **Opt-in only (zero default bloat)**: Nothing is pulled unless explicitly requested—drop default `docs/`, `fonts/`, and NixOS compatibility assumptions when unneeded.
+- **Polyrepo**: Keep standalone packages and minimal shell/build helpers in `81EPE28/F-pkgs`, and keep `81EPE28/F-nix` focused on system modules, activation, and init decoupling.
+- **Decoupling**: Remove coupling to `bash`, `glibc`, `systemd`, `GNU`/`util-linux`, and opinionated NixOS/Nixpkgs assumptions.
+- **Never hardcode**: Avoid hardcoding specific shells, paths, toolchains, or system assumptions.
 
 ## References (Books, Papers & Wikipedia)
 
