@@ -103,7 +103,7 @@
             pool:
             lib.nameValuePair "zpool-import-${utils.escapePath pool}" {
               conditions =
-                lib.optionals config.services.mdevd.enable [ "run/coldplug/success" ];
+                [ ];
               tty = "@console";
               script = ''
                 # 90s total timeout, polled every 0.1s (busybox sleep supports fractional)

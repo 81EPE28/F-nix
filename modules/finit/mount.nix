@@ -62,7 +62,7 @@ let
       [ ];
 
   deviceConditions =
-    lib.optionals config.services.mdevd.enable [ "run/coldplug/success" ];
+    [ ];
 
   names = map (fs: utils.escapePath fs.mountPoint) mountable;
 
