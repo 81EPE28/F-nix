@@ -15,7 +15,7 @@
     in
     {
       nixosModules = import ./modules;
-      overlays.without-systemd = import ./overlays/without-systemd.nix;
+      overlays.decoupling-init = import ./overlays/decoupling-init.nix;
 
       lib.finixSystem =
         {

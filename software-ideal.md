@@ -22,7 +22,7 @@ This document defines the target minimalist, statically linked, suckless and `ca
 | **Parser Generator** | `bison` | `byacc` | Lightweight yacc implementation |
 | **Compression** | heavy multi-format chains | `pigz`, `lzip`, `xz-embedded`, `miniz` | Compact compression/decompression tools |
 | **TLS & Crypto** | `openssl`, `gmp` | `bearssl`, `monocypher`, `libressl` | Compact crypto and TLS footprint |
-| **Init & Supervision** | `systemd`, `sysvinit` | `finit`, `sinit` + `perp` | `modules/finit` and `overlays/without-systemd.nix` |
+| **Init & Supervision** | `systemd`, `sysvinit` | `finit`, `sinit` + `perp` | `modules/finit` and `overlays/decoupling-init.nix` |
 | **Device Manager** | `udev` | `mdevd`, `libudev-zero` | `modules/services/mdevd` already in repo |
 | **DHCP & DNS** | `dhclient`, `dhcpcd`, `NetworkManager` | `sdhcp`, `openresolv` | `modules/programs/sdhcp` and `openresolv` in repo |
 | **Text Editors** | `vim` (bloated), `emacs`, `nano` | `ed`, `vis`, `neatvi`, `mg`, `acme` / `sam` | Modal/line/Plan 9 editors without heavy runtimes |

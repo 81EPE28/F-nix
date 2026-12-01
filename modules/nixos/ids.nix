@@ -154,7 +154,6 @@ in
       #searx = 107; # dynamically allocated as of 2020-10-27
       #kippo = 108; # removed 2021-10-07, the kippo package was removed in 1b213f321cdbfcf868b96fd9959c24207ce1b66a during 2021-04
       jenkins = 109;
-      systemd-journal-gateway = 110;
       #notbit = 111; # unused
       aerospike = 111;
       #ngircd = 112; #dynamically allocated as of 2021-09-03
@@ -195,10 +194,6 @@ in
       #seeks = 148; # removed 2020-06-21
       prosody = 149;
       i2pd = 150;
-      systemd-coredump = 151;
-      systemd-network = 152;
-      systemd-resolve = 153;
-      systemd-timesync = 154;
       liquidsoap = 155;
       #etcd = 156;# dynamically allocated as of 2021-09-03
       hbase = 158;
@@ -494,7 +489,6 @@ in
       #searx = 107; # dynamically allocated as of 2020-10-27
       #kippo = 108; # removed 2021-10-07, the kippo package was removed in 1b213f321cdbfcf868b96fd9959c24207ce1b66a during 2021-04
       jenkins = 109;
-      systemd-journal-gateway = 110;
       #notbit = 111; # unused
       aerospike = 111;
       #ngircd = 112; # unused
@@ -535,9 +529,6 @@ in
       #seeks = 148; # removed 2020-06-21
       prosody = 149;
       i2pd = 150;
-      systemd-network = 152;
-      systemd-resolve = 153;
-      systemd-timesync = 154;
       liquidsoap = 155;
       #etcd = 156; # unused
       hbase = 158;

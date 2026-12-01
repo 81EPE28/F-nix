@@ -38,7 +38,7 @@ Single source of truth for what has already been built, pinned, and verified acr
   - `modules/programs/openresolv/default.nix`
   - `modules/services/mdevd/default.nix`
   - `modules/finit/` (`default.nix`, `initrd.nix`, `mount.nix`, `tty.nix`, `tmpfiles.nix`, `switch-to-configuration.sh`)
-  - `overlays/without-systemd.nix`
+  - `overlays/decoupling-init.nix`
   - `pkgs/finix-setup/` (`default.nix`, `finix-setup.c`)
 
 ## 4. Machine & Git Workflow Facts
