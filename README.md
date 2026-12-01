@@ -12,25 +12,20 @@
 
 ## Core Goal & Vision
 
-**Goal to manage multiple architecture, mobile, embedded, routers, pc:**
-Improve declarative systems by removing hardcoded assumptions. 
-Once we decouple finix from nixos assumptions and opinionated frameworks we can even manage all kind of devices [mobile](https://github.com/mobile-nixos/mobile-nixos), embedded, routers, servers you name it.
+**Goal:** Minimal, decoupled NixOS-derived system modules (`x86_64-linux` first) with zero default bloat and no hardcoded assumptions.
 
 ### Key Pillars
-- **Only what you need:** Decoupling non-POSIX shell syntax, bloated coreutils (`sbase`, `ubase`), and standard daemons (see [SUCKS.md](./SUCKS.md)).
-- **Shell Agnosticism:** Running lightweight POSIX shells (`mrsh`, `dash`) instead of bloated shells.
-- **Multi-Platform:** Scaling cleanly across PCs, embedded boards, routers, and mobile devices.
-- **Alternative Engines:** Exploring non-Turing-complete config languages and module system optimizations.
-- **Cure Cancer* Exploring a cure for cancer
+- **Opt-in only:** Pull nothing by default (no forced `docs/`, `fonts/`, or NixOS compat bloat); see [SUCKS.md](./SUCKS.md).
+- **Polyrepo & less code:** Keep standalone packages/helpers in `81EPE28/F-pkgs` and system/init decoupling in `81EPE28/F-nix`.
+- **POSIX shell focus:** Avoid hardcoding `bash`; target `dash` first for fast builds.
+- **Target focus:** `x86_64-linux` first; expand to other architectures and devices later.
 
 ## TODO
 - [x] Clean pkgs, build a polyrepo for Fpkgs (`81EPE28/F-pkgs`)
-- [ ] Decouple coreutils and non-POSIX shell syntax from build/activation scripts
-- [ ] Integrate agnostic init systems (finit, minimal PID 1)
-- [ ] Validate RISC-V and embedded hardware targets
-- [ ] Expand mobile (Mobile NixOS) and router support
-- [ ] Implement non-Turing-complete configuration language
-- [ ] Maintain full NixOS package/module compatibility
+- [ ] Remove `pkgs.runtimeShell` (`bash`) and `stdenvNoCC` coupling via `81EPE28/F-pkgs` (`dash` first)
+- [ ] Drop/decouple unused NixOS/font/doc/compat bloat
+- [ ] Integrate minimal init/service modules (`finit`, `sinit`, `sdhcp`)
+- [ ] Future: multi-arch (`aarch64-linux`, RISC-V), mobile, routers, and non-Turing-complete config exploration
 
 *(Also mirrored on Tangled and IPFS.)*
 

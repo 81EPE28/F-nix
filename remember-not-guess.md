@@ -1,6 +1,6 @@
 # Remember — Verified Artifacts & Reusable Components (Do Not Guess)
 
-Single source of truth for what has already been built, pinned, and verified across `81EPE28/F-nix`, `81EPE28/F-pkgs`, and `~/Documents/Fnixos`. Reuse these exact paths, revisions, hashes, and helpers instead of re-deriving or guessing.
+Single source of truth for what has already been built, pinned, and verified across `81EPE28/F-nix` and `81EPE28/F-pkgs`. Reuse these exact paths, revisions, hashes, and helpers instead of re-deriving or guessing.
 
 ## 1. Verified Static Toolchains & Helpers (`81EPE28/F-pkgs`)
 
@@ -26,14 +26,13 @@ Single source of truth for what has already been built, pinned, and verified acr
 | `F-pkgs#cproc` | `https://git.sr.ht/~mcf/cproc` | `d1c53ddf73d7c3f05e3a3e2c7a49506a2e0425a8` | `sha256-u9zlMI0NOLUXCXtEWw/c8gOgqeH6yAq+ZIqIoywPitU=` | Built & verified; `readelf -d ./result/bin/cproc`: no dynamic section |
 | `F-pkgs#samurai` | `https://github.com/michaelforney/samurai.git` (`pkgs/samurai.nix` @ `eb87e7e2af5184df6679014a597bf922579a9b99`) | `b37524dbb762adfd140e5c306fc4b1aa258971bf` | `sha256-dBRshHereMM1s63zsWZPFATXCDXV5VG5eq4hoQayMLY=` | Built via `mkTccPkg`; `readelf -d ./result-1/bin/samu`: no dynamic section |
 
-## 3. Verified Probes & Modules (`81EPE28/F-nix` & `~/Documents/Fnixos`)
+## 3. Verified Probes & Modules (`81EPE28/F-nix`)
 
 - **Repo Boundary Rule (`F-nix` vs. `F-pkgs`)**: Keep `F-nix` free of hardcoded package/toolchain shell wrappers; put standalone packages and minimal shell helpers in `F-pkgs`.
 - **Shell & Module Cleanup (`F-nix`)**: `nixfmt-tree` removed from `flake.nix` and `nixfmt`/`statix` removed from `shell.nix` (`4b6f28d`); `glibc` `/etc/rpc` removed in `modules/networking/default.nix` (`3f9199b`); `glibc`/`info` hint and `policycoreutils` note cleaned in `modules/environment/default.nix` and `modules/finit/tmpfiles.nix`.
 - **`F-nix#musl-tcc-probe`** (`pkgs/minimal-bootstrap.nix`): Built & executed (`finix-musl-tcc-ok`, `726` `.drv`s, `readelf -d`: no dynamic section).
 - **POSIX Shell Cleanup (`F-nix`)**: non-POSIX shell tests already removed from `modules/boot/default.nix` and `modules/finit/switch-to-configuration.sh`.
 - **Existing Modules in `F-nix` / `Fnixos` (Do Not Recreate From Scratch)**:
-  - `modules/programs/sbase/` (wired in `~/Documents/Fnixos/modules/programs/sbase/default.nix` to `fPkgs.sbase`)
   - `modules/programs/sdhcp/default.nix`
   - `modules/programs/sh/default.nix`
   - `modules/programs/openresolv/default.nix`
@@ -41,8 +40,3 @@ Single source of truth for what has already been built, pinned, and verified acr
   - `overlays/decoupling-init.nix`
   - `pkgs/finix-setup/` (`default.nix`, `finix-setup.c`)
 
-## 4. Machine & Git Workflow Facts
-
-- **Build Host (`omen`)**: `i7-7820HK` (8 threads), `15.56 GiB` RAM, NixOS 26.11 (`192.168.1.193`). Repos live at `81EPE28/F-nix`, `81EPE28/F-pkgs`, and `~/Documents/Fnixos`.
-- **Client Host (`latitude5400`)**: Slower CPU; offload Nix builds to `omen`.
-- **GitHub Auth**: If `git push`/`clone` hits a stale `/nix/store/...-gh-...` credential helper path, run `gh auth setup-git` instead of re-authenticating.
