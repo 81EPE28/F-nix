@@ -5,12 +5,11 @@
   builderBin ? null,
 }:
 let
-  sources = import ../lon.nix;
   resolvedFPkgs =
     if fPkgs != null then
       fPkgs
     else
-      import sources.f_pkgs { inherit pkgs system; };
+      import (import ../nix/tamal { inherit system; }).f_pkgs { inherit pkgs system; };
   tinyccCompiler = resolvedFPkgs.tccCompiler;
   tinyccLibs = resolvedFPkgs.tccLibs;
   bootMusl = resolvedFPkgs.bootMusl;

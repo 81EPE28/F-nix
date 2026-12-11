@@ -4,7 +4,7 @@
   outputs =
     { self }:
     let
-      sources = import ./lon.nix;
+      tamalFor = sys: import ./nix/tamal { system = sys; };
 
       systems = [
         "x86_64-linux"
@@ -22,13 +22,15 @@
 
       mkFPkgs =
         system:
-        import sources.f_pkgs {
+        import (tamalFor system).f_pkgs {
           inherit system;
         };
 
       finixPkgsOverlay = final: _:
         let
-          fp = mkFPkgs final.stdenv.hostPlatform.system;
+          fp = import (tamalFor final.stdenv.hostPlatform.system).f_pkgs {
+            system = final.stdenv.hostPlatform.system;
+          };
         in
         {
           inherit (fp)
@@ -57,7 +59,7 @@
           ...
         }:
         let
-          resolvedLib = if lib != null then lib else import (sources.nixpkgs + "/lib");
+          resolvedLib = if lib != null then lib else import ((tamalFor "x86_64-linux").nixpkgs + "/lib");
           config = resolvedLib.evalModules {
             class = "nixos";
             specialArgs = resolvedLib.recursiveUpdate { modules = self.nixosModules; } specialArgs;
