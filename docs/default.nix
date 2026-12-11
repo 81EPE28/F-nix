@@ -2,7 +2,7 @@
 let
   inherit (pkgs) lib;
 
-  sources = import ../lon.nix;
+  sources = import ../nix/tamal {};
   pkgs = import sources.nixpkgs { };
   modules = import ../modules;
 

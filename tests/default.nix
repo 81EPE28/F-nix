@@ -14,7 +14,7 @@
 {
   pkgs ?
     let
-      sources = import ../lon.nix;
+      sources = import ../nix/tamal {};
     in
     import sources.nixpkgs { },
 

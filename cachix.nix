@@ -1,6 +1,6 @@
 # nix-build ./cachix.nix | cachix push finix
 let
-  sources = import ./lon.nix;
+  sources = import ./nix/tamal {};
   lib = import "${sources.nixpkgs}/lib";
   finix = import ./default.nix;
 
